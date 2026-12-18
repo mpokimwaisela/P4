@@ -1,0 +1,246 @@
+{
+  "en": {
+    "record": "Publication details",
+    "about": "Research focus",
+    "availability": "Publication and access",
+    "source": "Conference record",
+    "doi-pending": "Conference DOI pending",
+    "proceedings-pending": "Proceedings not yet published",
+    "published": "Published",
+    "unavailable": "The full text is not yet linked here.",
+    "pim-cache": [
+      {
+        "label": "Motivation",
+        "text": "Processing-in-Memory (PIM) brings computation closer to where data is stored, reducing the cost of data movement. However, existing PIM architectures still require data to be transferred from the host to the processing units before computation can begin. These transfers can become a significant performance bottleneck, particularly when repeatedly transferring identical data."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce PIM-CACHE, a lightweight software layer that reduces unnecessary data transfers by identifying and reusing data already present in the processing units. By combining deduplication and compression, PIM-CACHE reduces the amount of data transferred between the host and the processing units."
+      }
+    ],
+    "impir": [
+      {
+        "label": "Motivation",
+        "text": "Private Information Retrieval (PIR) allows users to retrieve information from a database without revealing which information they are interested in. However, answering a single private query often requires scanning the entire database. For large databases, moving data between memory and the processor becomes a major performance bottleneck, limiting the practicality of PIR."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce IM-PIR, a multi-server Private Information Retrieval system that leverages Processing-in-Memory (PIM) technology. Instead of transferring large amounts of data to the processor, IM-PIR processes queries directly within memory, distributing the computation across multiple processing units operating in parallel. This reduces data movement and improves query throughput while preserving query privacy."
+      }
+    ],
+    "hyppocomp": [
+      {
+        "label": "Motivation",
+        "text": "Fully Homomorphic Encryption (FHE) and Trusted Execution Environments (TEEs) offer complementary approaches to privacy-preserving computation. However, each technology requires specialised programming tools and imposes different computational constraints. Deploying applications across heterogeneous environments often requires developers to rewrite algorithms and maintain multiple implementations, increasing development complexity and the risk of errors."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce HyPPoComp, a domain-specific language and runtime that enable developers to implement privacy-preserving computations once and execute them across different secure computing environments. HyPPoComp allows developers to select between FHE and TEE execution backends according to hardware availability, performance requirements and security considerations, without maintaining separate implementations of the same computation."
+      }
+    ],
+    "vessel": [
+      {
+        "label": "Motivation",
+        "text": "Encrypting sensitive data before storing it in a database protects its confidentiality. However, encryption limits the database's ability to perform operations such as searching, sorting and computing aggregates. Existing approaches often require application modifications, restrict supported queries or reveal information about the underlying data to improve query performance."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce Vessel, a database proxy that transparently handles data encryption and decryption without requiring modifications to SQL clients or database servers. Vessel combines a general-purpose query planning and execution engine with Searchable Symmetric Encryption (SSE) indexes to support complex SQL queries, including joins, aggregates and subqueries. Developers can configure these indexes to balance query performance and data confidentiality according to their application requirements."
+      }
+    ],
+    "fortress": [
+      {
+        "label": "Motivation",
+        "text": "Internet of Things (IoT) devices collect sensitive information through peripherals such as microphones and cameras. However, conventional peripheral drivers operate within the operating system, exposing sensitive data to potentially compromised system software. Furthermore, transmitting raw data to untrusted cloud services introduces additional privacy risks."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce Fortress, a framework that leverages Trusted Execution Environments (TEEs) to protect sensitive peripheral data. Fortress isolates peripheral memory and moves only the essential parts of peripheral drivers into a trusted execution environment, preventing unauthorised access by privileged system software. Sensitive data can then be securely processed and obfuscated before being shared with external services. We demonstrate the feasibility of our approach through a proof-of-concept implementation using an audio peripheral."
+      }
+    ],
+    "pendingLink": "Paper (link pending)"
+  },
+  "it": {
+    "record": "Scheda della pubblicazione",
+    "about": "Tema di ricerca",
+    "availability": "Pubblicazione e accesso",
+    "source": "Scheda della conferenza",
+    "doi-pending": "DOI della conferenza in attesa",
+    "proceedings-pending": "Atti non ancora pubblicati",
+    "published": "Pubblicato",
+    "unavailable": "Il testo completo non è ancora collegato qui.",
+    "pim-cache": [
+      {
+        "label": "Motivazione",
+        "text": "L’elaborazione in memoria (Processing-in-Memory, PIM) avvicina il calcolo ai dati memorizzati e riduce così il costo del loro spostamento. Tuttavia, nelle attuali architetture PIM, il sistema host deve ancora trasferire i dati alle unità di elaborazione prima che il calcolo possa iniziare. Questi trasferimenti possono rallentare notevolmente l’elaborazione, soprattutto quando il sistema invia più volte gli stessi dati."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo PIM-CACHE, uno strato software leggero che identifica e riutilizza i dati già presenti nelle unità di elaborazione. Combinando deduplicazione e compressione, PIM-CACHE riduce il volume di dati trasferiti tra il sistema host e le unità di elaborazione."
+      }
+    ],
+    "impir": [
+      {
+        "label": "Motivazione",
+        "text": "La ricerca privata di informazioni (Private Information Retrieval, PIR) consente di consultare una banca dati senza rivelare quale informazione si sta cercando. Tuttavia, per rispondere a una sola richiesta privata occorre spesso esaminare l’intera banca dati. Quando le dimensioni della banca dati aumentano, i trasferimenti tra memoria e processore rallentano notevolmente l’elaborazione e limitano l’uso pratico della PIR."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo IM-PIR, un sistema di ricerca privata di informazioni su più server che sfrutta l’elaborazione in memoria (Processing-in-Memory, PIM). IM-PIR elabora le richieste direttamente in memoria e distribuisce i calcoli tra più unità che operano in parallelo. In questo modo trasferisce meno dati al processore e gestisce più richieste al secondo, preservandone la riservatezza."
+      }
+    ],
+    "hyppocomp": [
+      {
+        "label": "Motivazione",
+        "text": "La crittografia completamente omomorfa (FHE) e gli ambienti di esecuzione fidati (TEE) offrono approcci complementari al calcolo che tutela la riservatezza dei dati. Ogni tecnologia richiede strumenti di programmazione specializzati e impone vincoli di calcolo diversi. Per distribuire applicazioni in ambienti eterogenei, gli sviluppatori devono spesso riscrivere gli algoritmi e mantenere più implementazioni, aumentando la complessità dello sviluppo e il rischio di errori."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Presentiamo HyPPoComp, un linguaggio specifico di dominio e un ambiente di esecuzione che consentono di programmare una sola volta un calcolo riservato ed eseguirlo in diversi ambienti sicuri. Gli sviluppatori possono scegliere un motore di esecuzione basato sulla FHE o su un TEE in funzione dell’hardware disponibile, delle prestazioni richieste e delle esigenze di sicurezza, senza mantenere implementazioni separate dello stesso calcolo."
+      }
+    ],
+    "vessel": [
+      {
+        "label": "Motivazione",
+        "text": "Cifrare i dati sensibili prima di memorizzarli in una banca dati ne protegge la riservatezza. Tuttavia, la cifratura limita la capacità della banca dati di eseguire operazioni come la ricerca, l’ordinamento e il calcolo di aggregati. Le soluzioni esistenti spesso richiedono modifiche alle applicazioni, limitano le interrogazioni disponibili o rivelano informazioni sui dati per velocizzare le interrogazioni."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Presentiamo Vessel, un proxy per banche dati che cifra e decifra i dati in modo trasparente senza richiedere modifiche ai client SQL o ai server delle banche dati. Vessel combina un motore generico di pianificazione ed esecuzione delle interrogazioni con indici di cifratura simmetrica ricercabile (SSE). Supporta così interrogazioni SQL complesse, tra cui join, aggregazioni e sottointerrogazioni. Gli sviluppatori possono configurare questi indici per bilanciare le prestazioni delle interrogazioni e la riservatezza dei dati in base alle esigenze della loro applicazione."
+      }
+    ],
+    "fortress": [
+      {
+        "label": "Motivazione",
+        "text": "I dispositivi dell’Internet delle cose (IoT) raccolgono informazioni sensibili tramite periferiche come microfoni e telecamere. I driver tradizionali delle periferiche operano all’interno del sistema operativo, esponendo i dati sensibili a software di sistema potenzialmente compromesso. La trasmissione di dati grezzi a servizi cloud non fidati comporta ulteriori rischi per la privacy."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo Fortress, un’architettura che utilizza ambienti di esecuzione fidati (TEE) per proteggere i dati sensibili delle periferiche. Fortress isola la memoria delle periferiche e trasferisce in un TEE solo le parti essenziali dei driver, impedendo accessi non autorizzati da parte di software di sistema con privilegi elevati. Il TEE consente quindi di elaborare i dati in sicurezza e di mascherare le informazioni sensibili prima di condividerle con servizi esterni. Dimostriamo la fattibilità del nostro approccio con un prototipo che utilizza una periferica audio."
+      }
+    ],
+    "pendingLink": "Articolo (link in attesa)"
+  },
+  "fr": {
+    "record": "Fiche de publication",
+    "about": "Sujet de recherche",
+    "availability": "Publication et accès",
+    "source": "Fiche de la conférence",
+    "doi-pending": "DOI de la conférence en attente",
+    "proceedings-pending": "Actes pas encore publiés",
+    "published": "Publié",
+    "unavailable": "Le texte intégral n’est pas encore lié ici.",
+    "pim-cache": [
+      {
+        "label": "Motivation",
+        "text": "Le calcul en mémoire (Processing-in-Memory, PIM) rapproche les calculs des données stockées et réduit ainsi le coût des déplacements de données. Cependant, les architectures PIM actuelles exigent encore que le système hôte transfère les données aux unités de calcul avant le début du traitement. Ces transferts peuvent ralentir considérablement le traitement, surtout lorsque le système envoie plusieurs fois les mêmes données."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons PIM-CACHE, une couche logicielle légère qui identifie et réutilise les données déjà présentes dans les unités de calcul. En combinant déduplication et compression, PIM-CACHE réduit le volume de données transférées entre le système hôte et les unités de calcul."
+      }
+    ],
+    "impir": [
+      {
+        "label": "Motivation",
+        "text": "La recherche privée d’informations (Private Information Retrieval, PIR) permet de consulter une base de données sans révéler quelle information on recherche. Or, répondre à une seule requête privée nécessite souvent de parcourir toute la base. Pour les grandes bases de données, les transferts entre la mémoire et le processeur freinent considérablement le traitement et limitent l’utilisation de la PIR en pratique."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons IM-PIR, un système de recherche privée d’informations sur plusieurs serveurs qui exploite le calcul en mémoire (Processing-in-Memory, PIM). IM-PIR traite les requêtes directement en mémoire et répartit les calculs entre plusieurs unités qui travaillent en parallèle. Le système transfère ainsi moins de données vers le processeur et traite davantage de requêtes par seconde tout en préservant leur confidentialité."
+      }
+    ],
+    "hyppocomp": [
+      {
+        "label": "Motivation",
+        "text": "Le chiffrement entièrement homomorphe (FHE) et les environnements d’exécution de confiance (TEE) offrent deux approches complémentaires du calcul confidentiel. Chaque technologie exige toutefois des outils de programmation spécialisés et impose des contraintes de calcul différentes. Pour déployer des applications dans des environnements hétérogènes, les développeurs doivent souvent réécrire leurs algorithmes et maintenir plusieurs versions du code, ce qui complique le développement et augmente le risque d’erreurs."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous présentons HyPPoComp, un langage dédié et un environnement d’exécution qui permettent de programmer un calcul confidentiel une seule fois et de l’exécuter dans différents environnements sécurisés. Les développeurs choisissent un moteur d’exécution fondé sur le FHE ou sur un TEE selon le matériel disponible, les performances attendues et les exigences de sécurité, sans avoir à maintenir plusieurs versions du même calcul."
+      }
+    ],
+    "vessel": [
+      {
+        "label": "Motivation",
+        "text": "Chiffrer les données sensibles avant de les stocker dans une base de données protège leur confidentialité. Cependant, le chiffrement limite les possibilités de recherche, de tri et de calcul d’agrégats. Pour accélérer les requêtes, les approches existantes imposent souvent de modifier les applications, limitent les requêtes prises en charge ou révèlent des informations sur les données."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous présentons Vessel, un proxy de base de données qui chiffre et déchiffre les données de manière transparente, sans nécessiter de modifications des clients SQL ni des serveurs de bases de données. Vessel associe un moteur généraliste de planification et d’exécution des requêtes à des index de chiffrement symétrique interrogeable (SSE). Il prend ainsi en charge des requêtes SQL complexes, notamment les jointures, les agrégats et les sous-requêtes. Les développeurs peuvent configurer ces index pour concilier performances des requêtes et confidentialité des données selon les besoins de leur application."
+      }
+    ],
+    "fortress": [
+      {
+        "label": "Motivation",
+        "text": "Les objets connectés (IoT) recueillent des informations sensibles à l’aide de périphériques tels que les microphones et les caméras. Les pilotes classiques de ces périphériques fonctionnent au sein du système d’exploitation, ce qui expose les données sensibles à des logiciels système potentiellement compromis. L’envoi de données brutes à des services cloud non fiables présente des risques supplémentaires pour la vie privée."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons Fortress, une architecture qui utilise des environnements d’exécution de confiance (TEE) pour protéger les données sensibles des périphériques. Fortress isole la mémoire des périphériques et déplace uniquement les parties essentielles de leurs pilotes dans un TEE. Les logiciels système, même privilégiés, ne peuvent alors plus accéder sans autorisation à ces données. Le TEE permet de traiter les données en toute sécurité et de masquer les informations sensibles avant leur transmission à des services externes. Nous démontrons la faisabilité de cette approche avec un prototype utilisant un périphérique audio."
+      }
+    ],
+    "pendingLink": "Article (lien à venir)"
+  },
+  "de": {
+    "record": "Publikationsdetails",
+    "about": "Forschungsthema",
+    "availability": "Publikation und Zugang",
+    "source": "Konferenzeintrag",
+    "doi-pending": "Konferenz-DOI noch ausstehend",
+    "proceedings-pending": "Tagungsband noch nicht veröffentlicht",
+    "published": "Veröffentlicht",
+    "unavailable": "Der Volltext ist hier noch nicht verlinkt.",
+    "pim-cache": [
+      {
+        "label": "Motivation",
+        "text": "Processing-in-Memory (PIM) verlagert Berechnungen näher an den Speicherort der Daten und senkt so den Aufwand für den Datentransport. Bei heutigen PIM-Architekturen muss der Host die Daten jedoch zunächst an die Recheneinheiten übertragen, bevor die Berechnung beginnen kann. Diese Übertragungen können die Verarbeitung erheblich verlangsamen, besonders wenn der Host dieselben Daten mehrmals sendet."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen PIM-CACHE vor, eine schlanke Softwareschicht, die bereits in den Recheneinheiten vorhandene Daten erkennt und wiederverwendet. Durch die Kombination von Deduplizierung und Komprimierung verringert PIM-CACHE die Datenmenge, die zwischen dem Host und den Recheneinheiten übertragen wird."
+      }
+    ],
+    "impir": [
+      {
+        "label": "Motivation",
+        "text": "Mit Private Information Retrieval (PIR) können Nutzerinnen und Nutzer Informationen aus einer Datenbank abrufen, ohne offenzulegen, welchen Eintrag sie suchen. Für eine einzige private Abfrage muss das System jedoch oft die gesamte Datenbank durchsuchen. Bei großen Datenbanken bremsen die Datentransfers zwischen Speicher und Prozessor die Verarbeitung erheblich und erschweren den praktischen Einsatz von PIR."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen IM-PIR vor, ein System für private Informationsabfragen auf mehreren Servern, das Processing-in-Memory (PIM) nutzt. IM-PIR verarbeitet Abfragen direkt im Speicher und verteilt die Berechnungen auf mehrere parallel arbeitende Recheneinheiten. Dadurch muss das System weniger Daten zum Prozessor übertragen und kann mehr Abfragen pro Sekunde bearbeiten. Die Vertraulichkeit der Abfragen bleibt dabei gewahrt."
+      }
+    ],
+    "hyppocomp": [
+      {
+        "label": "Motivation",
+        "text": "Vollständig homomorphe Verschlüsselung (FHE) und vertrauenswürdige Ausführungsumgebungen (Trusted Execution Environments, TEEs) ergänzen sich beim Schutz vertraulicher Berechnungen. Jede Technologie erfordert spezielle Programmierwerkzeuge und unterliegt unterschiedlichen Einschränkungen. Um Anwendungen in heterogenen Umgebungen einzusetzen, müssen Entwicklerinnen und Entwickler häufig Algorithmen neu schreiben und mehrere Implementierungen pflegen. Das erhöht den Entwicklungsaufwand und das Fehlerrisiko."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen HyPPoComp vor, eine domänenspezifische Sprache mit einer Laufzeitumgebung. Damit lassen sich vertrauliche Berechnungen einmal programmieren und in unterschiedlichen sicheren Umgebungen ausführen. Je nach verfügbarer Hardware, Leistungsanforderungen und Sicherheitsbedarf wählen Entwicklerinnen und Entwickler ein FHE- oder TEE-Backend, ohne separate Implementierungen derselben Berechnung pflegen zu müssen."
+      }
+    ],
+    "vessel": [
+      {
+        "label": "Motivation",
+        "text": "Wer sensible Daten vor dem Speichern in einer Datenbank verschlüsselt, schützt ihre Vertraulichkeit. Die Verschlüsselung erschwert jedoch die Suche, das Sortieren und die Berechnung von Aggregaten. Bestehende Ansätze erfordern häufig Änderungen an den Anwendungen, schränken die unterstützten Abfragen ein oder geben Informationen über die Daten preis, um Abfragen zu beschleunigen."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen Vessel vor, einen Datenbankproxy, der Daten transparent ver- und entschlüsselt, ohne Änderungen an SQL-Clients oder Datenbankservern zu erfordern. Vessel kombiniert eine universelle Komponente zur Planung und Ausführung von Abfragen mit Indizes für durchsuchbare symmetrische Verschlüsselung (SSE). So unterstützt Vessel komplexe SQL-Abfragen mit Joins, Aggregaten und Unterabfragen. Entwicklerinnen und Entwickler können die Indizes so konfigurieren, dass Abfragegeschwindigkeit und Vertraulichkeit der Daten den Anforderungen ihrer Anwendung entsprechen."
+      }
+    ],
+    "fortress": [
+      {
+        "label": "Motivation",
+        "text": "Geräte im Internet der Dinge (IoT) erfassen über Peripheriegeräte wie Mikrofone und Kameras sensible Informationen. Herkömmliche Gerätetreiber laufen im Betriebssystem. Dadurch kann potenziell kompromittierte Systemsoftware auf sensible Daten zugreifen. Die Übermittlung von Rohdaten an nicht vertrauenswürdige Cloud-Dienste birgt zusätzliche Risiken für die Privatsphäre."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen Fortress vor, ein Framework, das sensible Daten von Peripheriegeräten mithilfe vertrauenswürdiger Ausführungsumgebungen (Trusted Execution Environments, TEEs) schützt. Fortress isoliert den Speicher der Peripheriegeräte und verlagert nur die wesentlichen Teile der Treiber in eine TEE. So verhindert Fortress unbefugte Zugriffe durch privilegierte Systemsoftware. Innerhalb der TEE lassen sich Daten sicher verarbeiten und sensible Informationen vor der Weitergabe an externe Dienste verschleiern. Anhand eines Prototyps mit einem Audiogerät zeigen wir, dass unser Ansatz umsetzbar ist."
+      }
+    ],
+    "pendingLink": "Artikel (Link folgt)"
+  }
+}

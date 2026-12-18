@@ -1,0 +1,150 @@
+{
+  "onPage": "Dans cette page",
+  "institutionLink": "Institution et financement",
+  "researchHighlights": "La recherche en pratique",
+  "highlightsTitle": "Des données privées à un résultat utile",
+  "highlightsLead": "P4 examine des problèmes concrets de systèmes. Ces études relient les questions du projet à des prototypes implémentés et à des expériences.",
+  "exploreFinding": "Découvrir les résultats",
+  "findingsTitle": "Études expérimentales",
+  "findingsLead": "Trois études illustrent les choix du calcul protégé. Les observations concernent les expériences décrites dans chaque article.",
+  "contributionLabel": "Contribution",
+  "observationLabel": "Observation",
+  "scopeLabel": "Portée et limites",
+  "sourcePaper": "Article source",
+  "cases": [
+    {
+      "title": "Agrégation sécurisée et hypothèses de confiance",
+      "question": "Plusieurs parties souhaitent obtenir un résultat commun en gardant leurs entrées privées. Le matériel auquel elles font confiance peut différer.",
+      "contribution": "Six architectures associent exécution de confiance, chiffrement homomorphe à seuil et transfert inconscient. Elles font varier les protections des fournisseurs de données et de l’agrégateur.",
+      "observation": "Le choix d’un agrégateur de confiance modifie le travail cryptographique et le volume de données chiffrées échangées. La communication représente un coût majeur dans les comparaisons.",
+      "scope": "L’évaluation utilise des processus distincts sur un seul serveur et un modèle semi-honnête. Les canaux auxiliaires des TEE sont exclus ; ce ne sont pas des mesures sur un réseau étendu."
+    },
+    {
+      "title": "Interroger des enregistrements chiffrés",
+      "question": "Une application doit filtrer des données confidentielles tout en conservant un moteur de base de données ordinaire.",
+      "contribution": "BlindexTEE place un proxy Rust dans une machine virtuelle confidentielle AMD SEV-SNP. MySQL filtre les index aveugles ; le proxy de confiance vérifie les enregistrements candidats.",
+      "observation": "Le proxy conserve un filtrage utile sans déplacer tout le moteur dans l’environnement de confiance. Le surcoût varie selon la requête et la taille des enregistrements.",
+      "scope": "Le client et le proxy sont de confiance. Le retour malveillant à un état antérieur, le déni de service et les canaux auxiliaires des TEE sont exclus. Les filtres de colonnes chiffrées limitent aussi les agrégats côté serveur."
+    },
+    {
+      "title": "Les transferts peuvent annuler l’accélération",
+      "question": "Déplacer le calcul dans la mémoire promet plus de parallélisme, mais les entrées et les résultats doivent toujours circuler.",
+      "contribution": "Le retour d’expérience évalue des opérations polynomiales sur les processeurs UPMEM et certaines intégrations avec OpenFHE et HElib.",
+      "observation": "Un noyau plus rapide ne rend pas nécessairement l’opération complète plus rapide. Les transferts entre hôte et mémoire peuvent dépasser les gains du calcul parallèle.",
+      "scope": "Le résultat dépend du matériel, de la charge et de la fréquence des transferts. Il ne se généralise pas à toute architecture PIM ou opération de chiffrement homomorphe."
+    }
+  ],
+  "directionsTitle": "Langages et architecture",
+  "directionsLead": "Deux contributions doctorales explorent la programmation et l’organisation des composants.",
+  "directions": [
+    {
+      "title": "Un programme, deux environnements sécurisés",
+      "text": "Un langage dédié préliminaire emploie un arbre syntaxique commun aux interprètes FHE et TEE. Un exemple de covariance démontre l’approche ; le contrôle de flux chiffré et une évaluation plus large restent à étudier."
+    },
+    {
+      "title": "Une architecture logicielle centrée sur la mémoire",
+      "text": "Un article du PhD Forum distingue quatre couches : applications, protocoles sécurisés, orchestration des données et calcul DPU. Les expériences préliminaires motivent la réduction des transferts par compression et déduplication."
+    }
+  ],
+  "resourcesTitle": "Code et références",
+  "resourcesLead": "Logiciels associés, artefacts de recherche et bibliographie des publications P4.",
+  "codeTitle": "Microbenchmarks polynomiaux pour PIM",
+  "codeDescription": "Microbenchmarks de l’étude SRDS 2024 : addition, multiplication et convolution sur CPU et UPMEM. Les instructions couvrent le matériel PIM réel ou émulé.",
+  "openCode": "Explorer le code",
+  "bibliographyTitle": "Bibliographie des publications P4",
+  "bibliographyDescription": "Publications P4 sélectionnées, avec DOI et liens vers les versions ouvertes, au format BibTeX.",
+  "downloadBib": "Télécharger BibTeX",
+  "publicationsTitle": "Articles et versions ouvertes",
+  "filterWP": "Lot de travail",
+  "allWPs": "Tous les lots",
+  "searchPapers": "Titre, auteur ou mot-clé…",
+  "filters": "Filtres",
+  "sortPapers": "Trier les publications",
+  "newest": "Plus récentes",
+  "oldest": "Plus anciennes",
+  "alphabetical": "Titre A–Z",
+  "noResults": "Aucune publication ne correspond aux filtres.",
+  "hasCode": "Code disponible",
+  "clearFilters": "Effacer les filtres",
+  "pipelineTitle": "Un traitement dépasse une seule opération protégée",
+  "pipelineLead": "Confiance, placement du calcul et divulgation des résultats doivent être considérés ensemble. Ce schéma présente les questions de conception du projet.",
+  "pipeline": [
+    {
+      "title": "Protéger les entrées",
+      "text": "Définir les fournisseurs des données, les parties de confiance et ce que chacune peut apprendre."
+    },
+    {
+      "title": "Placer le calcul",
+      "text": "Choisir exécution protégée ou cryptographie, puis tenir compte des transferts entre ressources."
+    },
+    {
+      "title": "Contrôler le résultat",
+      "text": "Composer les opérations et examiner ce que révèle la sortie selon le modèle de confidentialité choisi."
+    }
+  ],
+  "projectNextTitle": "Publications et logiciels",
+  "projectNextText": "La page Publications rassemble les évaluations publiées et le code associé.",
+  "teamContextTitle": "La recherche à l’IIUN",
+  "teamContextText": "P4 est accueilli par l’Institut d’informatique de la Faculté des sciences de l’Université de Neuchâtel.",
+  "biographies": [
+    "Pascal Felber est professeur d’informatique à l’Université de Neuchâtel. Il est spécialiste des systèmes distribués et concurrents, avec un intérêt particulier pour leur fiabilité et leur sécurité. Depuis 2004, il a contribué à une vingtaine de projets de recherche financés par l’Union européenne et le Fonds national suisse. Responsable scientifique de P4, il dirige les recherches sur le traitement sécurisé et efficace des données sensibles dans les systèmes distribués.",
+    "Valerio Schiavoni est professeur titulaire au sein du groupe Systèmes complexes de l’Université de Neuchâtel. Ses recherches portent sur les systèmes distribués, la sécurité et la gestion des données. Depuis 2010, il a contribué à plus de dix projets de recherche suisses et européens, dont plusieurs en tant que responsable ou coresponsable scientifique. Il a codirigé des thèses sur l’exécution de confiance et la sécurité des systèmes distribués. Conseiller scientifique de P4, il oriente les recherches sur la protection des données sensibles pendant les calculs.",
+    "Romain de Laage est diplômé de l’Université de technologie de Compiègne en France, en ingénierie des systèmes et réseaux informatiques. Dans le cadre de sa thèse au sein de P4, il étudie comment associer cryptographie et exécution de confiance. Il développe des outils de programmation pour le calcul hybride et étudie les protocoles d’agrégation sécurisée.",
+    "Mpoki Mwaisela a obtenu un bachelor en génie informatique à l’Université de Dar es Salaam en Tanzanie, puis un master en informatique (MoSIG) à Grenoble INP – Ensimag en France. Ses recherches doctorales au sein de P4 portent sur le calcul en mémoire pour accélérer la recherche privée d’informations et le chiffrement homomorphe.",
+    "Louis Vialar a obtenu son bachelor et son master en informatique à l’EPFL, à Lausanne, en Suisse, avec une spécialisation en sécurité informatique au master. Avant son doctorat, il a travaillé comme ingénieur en prototypage rapide chez Kudelski Security, puis a développé des applications web chez Apptitude. Ses travaux de thèse au sein de P4 associent exécution de confiance et chiffrement interrogeable pour exécuter des requêtes SQL sur des données chiffrées."
+  ],
+  "relatedWork": "Recherche P4 associée",
+  "contactGuideTitle": "Demandes",
+  "contactGuideText": "Une courte description du problème, des données et des contraintes du système aide l’équipe à orienter votre demande.",
+  "contactTopics": [
+    {
+      "title": "Recherche et collaboration",
+      "text": "Échanger sur un problème de systèmes, un lien scientifique ou une collaboration possible.",
+      "subject": "P4 demande de recherche"
+    },
+    {
+      "title": "Articles et expériences",
+      "text": "Poser une question sur une publication, ses hypothèses ou les expériences décrites.",
+      "subject": "P4 publications et expériences"
+    },
+    {
+      "title": "Informations sur le projet",
+      "text": "Demander des précisions sur le périmètre, l’organisation ou le financement.",
+      "subject": "P4 informations sur le projet"
+    }
+  ],
+  "writeTo": "Écrire à",
+  "copyEmail": "Copier l’email",
+  "copiedEmail": "Email copié",
+  "copyUnavailable": "Sélectionnez et copiez l’adresse email ci-dessus.",
+  "locationCaption": "Neuchâtel, Suisse",
+  "paperKinds": [
+    "Architectures évaluées",
+    "Prototype préliminaire de langage",
+    "Prototype de base de données",
+    "Retour d’expérience matériel",
+    "Projet de recherche doctorale"
+  ],
+  "evaluationNav": "Évaluation",
+  "narrative": {
+    "title": "Des données privées sur une infrastructure partagée",
+    "lead": "P4 étudie le traitement de données sensibles sur des appareils et des systèmes cloud. Le projet associe matériel de confiance et cryptographie, en considérant les garanties de confidentialité et le coût des calculs.",
+    "flowAria": "Des fournisseurs distincts envoient des entrées protégées à un calcul partagé, qui produit un résultat selon une politique de confidentialité définie.",
+    "research": "Travaux publiés",
+    "researchLead": "Explorez les systèmes publiés, les expériences et les pistes de recherche du projet.",
+    "shortFindings": [
+      "Les architectures d’agrégation sécurisée placent la confiance à différents endroits. La comparaison mesure les effets sur le travail cryptographique et la communication.",
+      "BlindexTEE permet à MySQL de filtrer des enregistrements chiffrés avec des index aveugles. Un proxy de confiance vérifie les candidats retournés.",
+      "Les expériences UPMEM montrent pourquoi les transferts entre hôte et mémoire doivent être inclus dans l’évaluation de l’accélération."
+    ],
+    "teamTitle": "L’équipe P4",
+    "methods": "Méthodes et plateformes",
+    "shortTitles": [
+      "Associer exécution de confiance et cryptographie",
+      "Interroger des bases chiffrées",
+      "Mesurer les transferts en mémoire"
+    ],
+    "workPackages": "Lots de travail",
+    "projectLabel": "Projet de recherche FNS / 215216"
+  }
+}

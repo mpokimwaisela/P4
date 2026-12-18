@@ -1,0 +1,264 @@
+{
+  "home": "Accueil",
+  "project": "Projet",
+  "results": "Publications",
+  "team": "Équipe",
+  "contact": "Contact",
+  "skip": "Aller au contenu",
+  "nav": "Navigation",
+  "language": "Langue",
+  "menu": "Menu",
+  "back": "Haut de page",
+  "university": "Université de Neuchâtel",
+  "institute": "Institut d’informatique",
+  "funder": "Fonds national suisse de la recherche scientifique",
+  "grant": "Subside FNS",
+  "projectFunding": "Encouragement de projets",
+  "programme": "Programme de recherche",
+  "overview": {
+    "about": "À propos du projet",
+    "objectives": "Objectifs de recherche",
+    "work": "Explorer les axes de recherche",
+    "selected": "Publications sélectionnées",
+    "team": "Équipe de recherche",
+    "motivation": "La généralisation du cloud et du calcul en périphérie du réseau a profondément modifié la manière dont les organisations stockent et traitent les données sensibles. Elles confient de plus en plus à des prestataires externes des calculs auparavant effectués dans des environnements de confiance, ce qui soulève des enjeux majeurs de sécurité et de confidentialité. Des techniques cryptographiques comme le chiffrement homomorphe permettent de calculer sur des données chiffrées, mais leur coût de calcul élevé limite souvent leur utilisation en pratique.",
+    "approach": "Le projet Practical Privacy-Preserving Processing (P4) vise à développer des techniques efficaces pour traiter des données sensibles sur des infrastructures auxquelles on ne peut pas accorder une entière confiance. En associant des technologies matérielles émergentes à des techniques cryptographiques, P4 étudie les compromis entre sécurité et performances, des appareils en périphérie du réseau aux centres de données du cloud."
+  },
+  "heroCopy": "P4 étudie le traitement de données sensibles sur des appareils et des systèmes cloud. Le projet associe matériel de confiance et cryptographie, en considérant les garanties de confidentialité et le coût des calculs.",
+  "explore": "Découvrir le projet",
+  "seeResults": "Voir les publications",
+  "figure": "Fig.",
+  "figTitle": "Anatomie d’un processeur de confiance",
+  "figType": "Vue éclatée",
+  "host": "Institution d’accueil",
+  "period": "Période du projet",
+  "funding": "Montant accordé",
+  "pillarsKicker": "Programme de recherche",
+  "diagram": {
+    "title": "Synergies de recherche",
+    "names": [
+      "Informatique confidentielle",
+      "Calcul centré sur la mémoire",
+      "Calcul hybride"
+    ],
+    "edges": [
+      "Les garanties de sécurité d’un environnement d’exécution de confiance déterminent quelles données peuvent être traitées près de la mémoire et lesquelles doivent rester chiffrées hors du périmètre de confiance.",
+      "Lorsque la bande passante de la mémoire limite les performances d’une opération cryptographique, le calcul parallèle près de la mémoire peut réduire le temps d’exécution. L’arithmétique polynomiale en chiffrement homomorphe en est un exemple.",
+      "Les protocoles hybrides peuvent associer la cryptographie pour protéger les données échangées entre les participants et l’exécution de confiance pour isoler les opérations qui nécessitent un accès aux données en clair."
+    ]
+  },
+  "packages": [
+    {
+      "short": "Informatique confidentielle",
+      "name": "Informatique confidentielle",
+      "goal": "Nous étudions comment les environnements d’exécution de confiance peuvent protéger les données sensibles pendant le calcul, même lorsque le système d’exploitation n’est pas fiable.",
+      "desc": "Établir la confiance entre des appareils en périphérie du réseau et des serveurs cloud dotés de matériels différents.",
+      "detail": "Le traitement de données sensibles sur des infrastructures non fiables peut exposer ces données à des menaces provenant de logiciels système privilégiés, notamment les systèmes d’exploitation et les hyperviseurs. L’informatique confidentielle répond à ce problème grâce aux environnements d’exécution de confiance (TEE), dans lesquels le matériel assure l’isolation du code et des données pendant l’exécution. Le WP1 étudie comment utiliser ces environnements pour protéger les données sensibles sur des plateformes hétérogènes, des terminaux en périphérie du réseau aux serveurs cloud.",
+      "topics": "Démarrage sécurisé · Attestation à distance · Canaux protégés",
+      "question": "Comment vérifier quel code s’exécute sur un appareil distant ?"
+    },
+    {
+      "short": "Calcul centré sur la mémoire",
+      "name": "Calcul centré sur la mémoire préservant la confidentialité",
+      "goal": "Nous étudions comment le calcul en mémoire ou à proximité peut atténuer les effets d’une bande passante mémoire limitée sur les protocoles de protection de la confidentialité qui traitent de grands volumes de données.",
+      "desc": "Atténuer les limites de bande passante grâce au calcul en mémoire.",
+      "detail": "De nombreuses techniques de protection de la confidentialité, telles que le calcul multipartite sécurisé (MPC) et le chiffrement homomorphe (HE), nécessitent des accès fréquents à de grands volumes de données. Sur les architectures classiques, la bande passante limitée entre le processeur et la mémoire principale crée un goulot d’étranglement appelé mur de la mémoire. Le WP2 étudie comment le calcul centré sur la mémoire peut atténuer ce problème et accélérer les calculs préservant la confidentialité.",
+      "topics": "IM-PIR · PIM-CACHE · OpenFHE · HElib",
+      "question": "Quand est-il plus rapide de traiter les données là où elles se trouvent ?"
+    },
+    {
+      "short": "Calcul hybride",
+      "name": "Calcul hybride préservant la confidentialité",
+      "goal": "Nous étudions comment associer cryptographie et exécution de confiance pour répondre aux exigences de sécurité tout en limitant le surcoût de calcul.",
+      "desc": "Composer un flux de traitement à partir d’opérations protégées, selon les exigences de confidentialité de l’application.",
+      "detail": "Les techniques de protection de la confidentialité diffèrent par leurs garanties de sécurité, leurs surcoûts de calcul et leurs besoins matériels. Les techniques cryptographiques telles que le chiffrement entièrement homomorphe (FHE) permettent de calculer sur des données chiffrées, tandis que les environnements d’exécution de confiance (TEE) s’appuient sur le matériel pour protéger les données pendant l’exécution. Le WP3 étudie comment combiner ces approches complémentaires pour effectuer efficacement des calculs préservant la confidentialité selon différentes exigences de sécurité et de performance.",
+      "topics": "Agrégation sécurisée · Calcul hybride · Conception de flux de traitement",
+      "question": "Comment choisir une protection adaptée à chaque étape du calcul ?"
+    }
+  ],
+  "detailLink": "Découvrir ce volet",
+  "latest": "Publication à découvrir",
+  "allResults": "Toutes les publications",
+  "reading": "Lire l’article",
+  "projectTitle": "Le projet P4",
+  "projectQuestion": "Comment traiter des données sensibles sur une infrastructure que l’on ne contrôle pas ?",
+  "relatedPapers": "Publications associées",
+  "projectLead": "P4 étudie comment associer les environnements d’exécution de confiance et les techniques cryptographiques pour protéger les données sensibles lors de leur traitement sur des infrastructures non fiables. L’objectif est de développer des solutions pratiques de protection de la confidentialité qui concilient sécurité et efficacité des calculs.",
+  "problem": "La question de recherche",
+  "problemTitle": "Objectifs scientifiques",
+  "problemText": "L’objectif est un système intégré de traitement préservant la confidentialité sur des ressources en périphérie et dans le cloud. Sa conception tient compte des composants de confiance, du placement des opérations et des transferts de données.",
+  "problemText2": "L’évaluation porte sur le traitement complet : protection des entrées et sorties, hypothèses sur chaque composant, coûts d’exécution et de communication.",
+  "question": "Question de recherche",
+  "focus": "Thèmes",
+  "roadmap": "Étapes prévues",
+  "roadmapIntro": "Le plan initial prévoit quatre étapes sur 48 mois.",
+  "month": "Mois",
+  "milestones": [
+    [
+      "Architecture",
+      "Définir l’architecture commune et réaliser des prototypes des composants essentiels."
+    ],
+    [
+      "Premier prototype intégré",
+      "Relier les premiers environnements de confiance, les opérateurs et les canaux de communication protégés."
+    ],
+    [
+      "Intégration de bout en bout",
+      "Intégrer les environnements d’exécution, les opérateurs et les algorithmes, puis concevoir le cas d’usage qui servira à la démonstration."
+    ],
+    [
+      "Déploiement et évaluation",
+      "Déployer le prototype intégré et évaluer un flux de traitement distribué sur des données réelles."
+    ]
+  ],
+  "resultsTitle": "Publications",
+  "resultsLead": "Publications du projet P4, résumés et code disponible.",
+  "openText": "Texte en libre accès",
+  "publisher": "Éditeur",
+  "publicationsLabel": "Publications",
+  "allYears": "Toutes les années",
+  "filter": "Filtrer par année",
+  "summaryLabel": "Résumé",
+  "paperLabel": "Article",
+  "codeLabel": "Code",
+  "paperSummaries": {
+    "aggregation": [
+      {
+        "label": "Motivation",
+        "text": "L’agrégation sécurisée permet à plusieurs parties de calculer un résultat commun sans révéler leurs données individuelles. Les méthodes purement cryptographiques peuvent toutefois entraîner un coût de calcul élevé, surtout pour de grands volumes de données. Les environnements d’exécution de confiance (TEE) offrent une solution plus efficace, mais la disponibilité du matériel et la confiance qu’il inspire peuvent limiter leur adoption. Ces contraintes motivent le recours à des approches hybrides adaptées à différents besoins de sécurité et environnements de calcul."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons et évaluons plusieurs architectures d’agrégation sécurisée qui combinent des techniques cryptographiques et des TEE. Notre approche tient compte des différences entre les participants en matière de capacités matérielles et d’exigences de confiance. Nous étudions comment associer ces technologies pour protéger à la fois les données individuelles et les requêtes confidentielles, tout en analysant les compromis entre sécurité et performances."
+      }
+    ],
+    "dsl": [
+      {
+        "label": "Motivation",
+        "text": "Le chiffrement entièrement homomorphe (FHE) et les environnements d’exécution de confiance (TEE) offrent deux façons de protéger les données sensibles pendant les calculs. Chaque technologie impose ses propres contraintes de programmation. Pour passer de l’une à l’autre, les développeurs doivent souvent adapter ou réécrire leurs algorithmes, ce qui complique la création d’applications capables de fonctionner dans différents environnements de calcul sécurisé."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons un langage dédié (DSL) qui permet aux développeurs d’écrire un calcul une seule fois, puis de l’exécuter avec le FHE ou dans un TEE selon la technologie disponible. Une interface de programmation commune masque les différences entre ces technologies. Les développeurs peuvent ainsi se concentrer sur le calcul sans avoir à maintenir plusieurs versions du code."
+      }
+    ],
+    "blindex": [
+      {
+        "label": "Motivation",
+        "text": "Le chiffrement empêche le serveur de base de données de lire les valeurs sensibles, mais il complique aussi les recherches simples. Pour trouver tous les enregistrements contenant une valeur précise, un intermédiaire de confiance peut devoir récupérer et déchiffrer chaque ligne. Le coût de cette opération augmente avec la taille de la base."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons BlindexTEE, un proxy de base de données qui fonctionne dans un environnement d’exécution de confiance (TEE). Pour chaque valeur consultable, le proxy crée un code court appelé index aveugle. Le serveur utilise ces codes pour repérer les correspondances possibles sans connaître les valeurs d’origine. Comme plusieurs valeurs peuvent partager le même code, le proxy déchiffre les lignes candidates dans le TEE et ne renvoie que les correspondances exactes."
+      }
+    ],
+    "pim": [
+      {
+        "label": "Motivation",
+        "text": "Le chiffrement homomorphe (HE) permet de calculer sur des données chiffrées sans les déchiffrer. Cependant, ses besoins élevés en calcul et en mémoire limitent son utilisation en pratique. De nombreux travaux ont étudié les accélérateurs matériels pour réduire le coût des calculs. Le coût des transferts de données entre la mémoire et le processeur a reçu moins d’attention."
+      },
+      {
+        "label": "Approche proposée",
+        "text": "Nous étudions dans quelle mesure le calcul en mémoire (Processing-in-Memory, PIM) peut accélérer le chiffrement homomorphe en rapprochant les calculs des données. Nous évaluons sur du matériel UPMEM les opérations polynomiales fondamentales du HE et intégrons le PIM à deux bibliothèques de chiffrement homomorphe largement utilisées, OpenFHE et HElib. Notre évaluation montre que les transferts de données entre le système hôte et les unités de calcul limitent fortement les performances globales."
+      }
+    ],
+    "forum": [
+      {
+        "label": "Motivation",
+        "text": "Le chiffrement homomorphe (HE) et le calcul multipartite sécurisé (SMPC) permettent de traiter des données sensibles tout en préservant leur confidentialité. Les opérations cryptographiques sous-jacentes exigent toutefois de nombreux calculs et transferts de données. Les accélérateurs matériels actuels réduisent surtout le coût des calculs. Les transferts entre les processeurs et la mémoire restent un frein majeur aux performances."
+      },
+      {
+        "label": "Solution proposée",
+        "text": "Nous proposons un cadre qui exploite le calcul en mémoire (Processing-in-Memory, PIM) pour accélérer les traitements confidentiels. Il associe des protocoles de calcul sécurisé existants à des processeurs intégrés à la mémoire afin d’exécuter les opérations cryptographiques en parallèle, au plus près des données. Il prévoit aussi de compresser les données pour réduire le coût des échanges entre le système hôte et les unités de calcul en mémoire."
+      }
+    ]
+  },
+  "teamTitle": "L’équipe P4",
+  "teamLead": "Des chercheuses et chercheurs de l’Institut d’informatique (IIUN) de l’Université de Neuchâtel, sous la direction du professeur\u00a0Pascal\u00a0Felber.",
+  "teamDepartment": "Institut d’informatique (IIUN)",
+  "leadership": "Direction du projet",
+  "doctoral": "Doctorants",
+  "pi": "Responsable du projet",
+  "advisor": "Conseiller scientifique",
+  "student": "Doctorant",
+  "since": "depuis",
+  "uniProfile": "Profil universitaire",
+  "website": "Site web",
+  "grantProfile": "Profil FNS",
+  "faculty": "Faculté des sciences",
+  "contactTitle": "Contact",
+  "contactLead": "Pour toute question sur P4, ses travaux ou une éventuelle collaboration, contactez l’équipe scientifique à Neuchâtel.",
+  "newTab": "(s’ouvre dans un nouvel onglet)",
+  "writeEmail": "Écrire un e-mail",
+  "mapLink": "Voir sur la carte",
+  "country": "Suisse",
+  "email": "Courriel",
+  "address": "Adresse de l’institut",
+  "visit": "Site de l’institut",
+  "record": "Fiche officielle du subside",
+  "aboutGrant": "Détails du financement",
+  "grantDates": "1er février 2024 – 31 janvier 2028",
+  "foot": "Des recherches pour protéger les données sensibles pendant leur traitement.",
+  "homeAria": "Accueil de P4",
+  "place": "Neuchâtel, Suisse",
+  "explorer": "Lieux d’exécution",
+  "explorerTitle": "Le calcul sur différentes plateformes",
+  "explorerLead": "Nous comparons le calcul sur processeur et en mémoire lorsque la bande passante limite les performances.",
+  "locations": [
+    [
+      "Processeur",
+      "Dans un environnement de confiance",
+      "Un appareil en périphérie du réseau peut vérifier une mesure sensible dans une zone isolée par le matériel. Un vérificateur distant doit obtenir la preuve du code qui s’y exécute."
+    ],
+    [
+      "Mémoire",
+      "Au plus près des données",
+      "Chaque unité traite sa partition locale en parallèle avec les autres."
+    ]
+  ],
+  "openGrant": "Consulter le subside",
+  "typeLabel": "Volet de recherche",
+  "timeline": {
+    "title": "Calendrier du projet",
+    "years": {
+      "2024": "Architecture du système et premiers prototypes",
+      "2025": "Premier prototype intégré",
+      "2026": "Intégration de bout en bout et choix du cas d’usage",
+      "2027": "Déploiement et évaluation sur des données réelles",
+      "2028": "Fin du financement du FNS le 31 janvier"
+    }
+  },
+  "workPlan": "Plan de recherche",
+  "details": "Détails",
+  "institutionsKicker": "Institution hôte et financement",
+  "institutionsTitle": "La recherche à l’Université de Neuchâtel",
+  "institutionsLead": "P4 est accueilli à Neuchâtel, en Suisse, avec le soutien du Fonds national suisse de la recherche scientifique.",
+  "hostDescription": "L’Institut d’informatique de la Faculté des sciences accueille P4. Les recherches associent systèmes distribués, exécution de confiance et traitement des données sur les appareils en périphérie et sur les serveurs cloud.",
+  "fundingDescription": "P4 est financé par le Fonds national suisse de la recherche scientifique dans le cadre du projet approuvé 215216. Ce financement soutient la recherche sur le traitement pratique des données préservant la confidentialité dans les systèmes distribués.",
+  "leadershipTitle": "Direction du projet et recherche doctorale",
+  "leadershipLead": "Pascal Felber dirige P4 en tant que responsable du projet, avec Valerio Schiavoni comme conseiller scientifique. Romain de Laage, Mpoki Mwaisela et Louis Vialar mènent les recherches doctorales dans les trois lots de travail. Peterson Yuhala a contribué comme chercheur postdoctoral jusqu’en décembre 2025.",
+  "viewTeam": "Découvrir l’équipe",
+  "approachTitle": "De l’exécution de confiance aux traitements distribués",
+  "approachLead": "P4 associe recherche sur les systèmes et conception d’algorithmes. Les trois lots de travail étudient conjointement l’environnement d’exécution, les opérateurs de traitement et les algorithmes, afin d’examiner les hypothèses de confidentialité sur l’ensemble d’un flux de traitement.",
+  "runtimeMethods": "Fortress isole les composants des pilotes qui accèdent aux données des périphériques. BlindexTEE utilise des index aveugles pour repérer les enregistrements candidats dans une base chiffrée et vérifie les correspondances exactes dans un TEE. L’attestation à distance permet de vérifier l’identité du logiciel exécuté dans un TEE. Le WP1 étudie comment étendre cette vérification à des terminaux et serveurs cloud hétérogènes.",
+  "operatorMethods": "IM-PIR applique cette approche à la recherche privée d’informations en répartissant le parcours de la base de données entre plusieurs unités de calcul en mémoire. PIM-CACHE évite de recopier les données déjà présentes sur ces unités et compresse les autres. Lors de nos essais avec OpenFHE et HElib sur du matériel UPMEM, le temps de copie des entrées et des résultats entre l’hôte et les unités pouvait dépasser le temps gagné par le calcul parallèle.",
+  "algorithmMethods": "HyPPoComp propose un langage dédié et un environnement d’exécution permettant d’effectuer un même calcul dans un environnement de confiance ou sur des données chiffrées par chiffrement entièrement homomorphe. L’étude sur l’agrégation sécurisée compare des architectures associant cryptographie et exécution de confiance pour protéger les contributions individuelles et les requêtes confidentielles lorsque les participants ont des équipements et des exigences de confiance différents.",
+  "evaluationTitle": "Évaluer la sécurité et les coûts d’exécution",
+  "evaluationText": "L’équipe prévoyait de tester un traitement complet sur des données réelles, de mesurer le temps de traitement de bout en bout et d’évaluer la sécurité et les performances à plus grande échelle.",
+  "expectedOutputsTitle": "Résultats de recherche prévus",
+  "expectedOutputsText": "L’objectif était de réunir exécution de confiance, traitement des données et algorithmes cryptographiques dans un prototype et de publier le logiciel en open source.",
+  "formerResearcher": "Ancien chercheur postdoctoral",
+  "formerPostdoc": "Chercheur postdoctoral · jusqu’en décembre 2025",
+  "formerMembers": "Anciens membres",
+  "artifactsTitle": "Artefacts de recherche",
+  "artifactLead": "Logiciels et ressources associés aux recherches P4.",
+  "artifactCode": "Code (GitLab, connexion requise)",
+  "fortressArtifact": "Fortress protège les données des périphériques IoT avec Arm TrustZone et OP-TEE. L’article et le dépôt associé sont liés ici.",
+  "closeFigure": "Fermer la figure",
+  "figureFullSize": "Ouvrir la figure en grand",
+  "originalDiagram": "Schéma d’architecture original",
+  "figureSources": "Sources des figures et licences",
+  "languageName": "Français",
+  "department": "Institut d’informatique (IIUN)",
+  "publicationLabel": "Publication"
+}

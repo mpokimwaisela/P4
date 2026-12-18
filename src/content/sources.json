@@ -1,0 +1,57 @@
+{
+  "checked": "2026-11-09",
+  "grant": "https://data.snf.ch/grants/grant/215216",
+  "proposal": "P4 – Practical Privacy-Preserving Processing, research plan supplied by project owner. Work packages and planned milestones are paraphrased from sections 2.3–2.4.",
+  "team": "https://www.unine.ch/iiun/en/presentation/people/",
+  "roles": "PI from the SNSF grant. Scientific Advisor and three students as specified by the site owner. No work-package assignment to individual students is asserted.",
+  "publications": "The original five records include acknowledgement URLs. Four additional records were supplied by the project owner on 2026-11-09; IM-PIR and PIM-CACHE were checked against the authors’ arXiv papers, HyPPoComp against the SRDS 2026 accepted-paper list, and Vessel against the author’s SSS 2026 announcement. Missing proceedings DOIs are not substituted with arXiv identifiers.",
+  "template": "Adapted from the CIRCULA editorial template, vindipe/circula-website, source/templates/site.html and source/styles/base.css.",
+  "contact": "https://www.unine.ch/iiun/en/biography/pascal-felber/",
+  "identity": {
+    "checked": "2026-11-03",
+    "unine": {
+      "url": "https://www.unine.ch/",
+      "property": "--theme-primary-color",
+      "value": "#0000aa"
+    },
+    "iiun": {
+      "url": "https://www.unine.ch/iiun/en/",
+      "property": "--theme-primary-color",
+      "value": "#66cc33"
+    },
+    "usage": "Blue marks trust boundaries and research resources; green marks protected data movement. Hardware and page surfaces use neutral steel and white tones."
+  },
+  "templateAssets": "Gellix font files, UniNE and SNSF logo images, and Neuchâtel photo reused from the owner’s CIRCULA repository.",
+  "researchEvidence": "See research.json for primary-source links and the scope of the experiments summarised on Results.",
+  "assetSources": "See src/assets/manifest.json for photographs, logos and fonts, and research-media.json for figures.",
+  "publicationUpdate": {
+    "date": "2026-11-09",
+    "vessel": "Title and author order supplied by the project owner; SSS 2026 confirmed by Valerio Schiavoni’s public announcement. Proceedings pending as reported by the project owner.",
+    "vesselSource": "https://ch.linkedin.com/in/vschiavoni",
+    "pim-cache": "https://yuhala.github.io/publications/",
+    "hyppocomp": "https://srds-conference.org/2026/index.php/accepted-papers/index.html",
+    "impir": "https://doi.org/10.1145/3721462.3770764",
+    "fortress": {
+      "paper": "https://arxiv.org/pdf/2312.02542",
+      "publisher": "https://doi.org/10.1145/3605098.3635994",
+      "venue": "ACM SAC 2024; the arXiv preprint was deposited in December 2023.",
+      "acknowledgement": "Page 8 explicitly acknowledges P4 (200020_215216), alongside VEDLIoT.",
+      "code": "https://gitlab.com/Yuhala/jetson-xavier",
+      "codeEvidence": "Code link on https://yuhala.github.io/publications/; GitLab currently redirects anonymous visitors to sign-in.",
+      "workPackage": "WP1 editorial categorisation based on the paper’s trusted-execution and peripheral-isolation scope."
+    }
+  },
+  "formerMembers": {
+    "peterson-yuhala": {
+      "profile": "https://yuhala.github.io/",
+      "role": "Postdoctoral researcher on P4 until December 2025, as specified by the project owner on 2026-11-09. No start month is asserted.",
+      "publicationLinks": "All five catalogue entries listing Peterson Yuhala as coauthor, including PIM-CACHE published after his project tenure."
+    }
+  },
+  "researchPresentationReview": {
+    "date": "2026-11-09",
+    "scope": "Expanded Fortress, IM-PIR and PIM-CACHE using the same research-page components as the earlier five papers. Restored all six contributors in the home roster, retaining Peterson’s historical role.",
+    "figures": "Original architecture and evaluation figures downloaded from the author-deposited arXiv HTML versions. CC BY 4.0 licenses checked through each arXiv entry; source URLs and credits in research-media.json.",
+    "evaluationBoundaries": "Fortress copy ratios are not application slowdowns; IM-PIR excludes database preload and network time; PIM-CACHE comparisons explicitly identify naive PIM and the 32-thread CPU."
+  }
+}

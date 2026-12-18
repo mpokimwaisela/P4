@@ -1,0 +1,74 @@
+{
+  "fortress": {
+    "hero": "fortress-architecture.png",
+    "heroSource": "https://arxiv.org/html/2312.02542v2#S4.F4",
+    "heroCredit": "Yuhala et al., ACM SAC 2024, Fig. 4",
+    "figure": "fortress-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2312.02542v2#S6.F8",
+    "figureCredit": "Yuhala et al., ACM SAC 2024, Fig. 8",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "impir": {
+    "hero": "impir-architecture.png",
+    "heroSource": "https://arxiv.org/html/2509.06514v2#S3.F5",
+    "heroCredit": "Mwaisela et al., ACM/IFIP Middleware 2025, Fig. 5",
+    "figure": "impir-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2509.06514v2#S5.F9",
+    "figureCredit": "Mwaisela et al., ACM/IFIP Middleware 2025, Fig. 9",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pim-cache": {
+    "hero": "pim-cache-architecture.svg",
+    "heroSource": "https://arxiv.org/html/2603.23762v2#S4.F3",
+    "heroCredit": "Yuhala et al., ACM/IFIP Middleware 2026, Fig. 3",
+    "figure": "pim-cache-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2603.23762v2#S6.F9",
+    "figureCredit": "Yuhala et al., ACM/IFIP Middleware 2026, Fig. 9",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "aggregation": {
+    "hero": "aggregation-architecture.png",
+    "heroSource": "https://arxiv.org/html/2504.08325v1#S4.F1",
+    "heroCredit": "de Laage et al., ACM DEBS 2025, Fig. 1",
+    "figure": "aggregation-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2504.08325v1#S6.F8",
+    "figureCredit": "de Laage et al., ACM DEBS 2025, Fig. 8",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "blindex": {
+    "hero": "blindex-architecture.svg",
+    "heroSource": "https://arxiv.org/html/2411.02084v1#S4.F1",
+    "heroCredit": "Vialar et al., SSS 2024, Fig. 1",
+    "figure": "blindex-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2411.02084v1#S6.F3",
+    "figureCredit": "Vialar et al., SSS 2024, Fig. 3",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pim": {
+    "hero": "pim-architecture.svg",
+    "heroSource": "https://arxiv.org/html/2412.09144v1#S2.F1",
+    "heroCredit": "Mwaisela et al., IEEE SRDS 2024, Fig. 1",
+    "figure": "pim-study-fig3.svg",
+    "figureSource": "https://arxiv.org/html/2412.09144v1#S4.F3",
+    "figureCredit": "Mwaisela et al., IEEE SRDS 2024, Fig. 3",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dsl": {
+    "hero": "dsl-architecture.svg",
+    "heroSource": "https://arxiv.org/html/2505.20912v1#S3.F1",
+    "heroCredit": "de Laage, ACM DEBS 2025, Fig. 1",
+    "figure": "dsl-evidence.svg",
+    "figureSource": "https://arxiv.org/html/2505.20912v1#S4.F3",
+    "figureCredit": "de Laage, ACM DEBS 2025, Fig. 3",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "forum": {
+    "hero": "forum-architecture.svg",
+    "heroSource": "https://arxiv.org/html/2409.16777v1#S2.F1",
+    "heroCredit": "Mwaisela, IEEE SRDS PhD Forum 2024, Fig. 1",
+    "figure": "forum-study-fig2.svg",
+    "figureSource": "https://arxiv.org/html/2409.16777v1#S2.F2",
+    "figureCredit": "Mwaisela, IEEE SRDS PhD Forum 2024, Fig. 2",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

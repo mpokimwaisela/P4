@@ -1,0 +1,150 @@
+{
+  "onPage": "Auf dieser Seite",
+  "institutionLink": "Institution und Förderung",
+  "researchHighlights": "Forschung in der Praxis",
+  "highlightsTitle": "Von privaten Eingaben zu einem nutzbaren Ergebnis",
+  "highlightsLead": "P4 untersucht konkrete Systemprobleme. Diese Studien verbinden die Fragen des Projekts mit implementierten Prototypen und Experimenten.",
+  "exploreFinding": "Ergebnisse lesen",
+  "findingsTitle": "Experimentelle Studien",
+  "findingsLead": "Drei Studien zeigen die Entscheidungen bei geschützten Berechnungen. Die Beobachtungen beziehen sich auf die Experimente der jeweiligen Veröffentlichung.",
+  "contributionLabel": "Beitrag",
+  "observationLabel": "Beobachtung",
+  "scopeLabel": "Geltungsbereich und Grenzen",
+  "sourcePaper": "Quellartikel",
+  "cases": [
+    {
+      "title": "Sichere Aggregation mit unterschiedlichen Vertrauensannahmen",
+      "question": "Mehrere Beteiligte benötigen ein gemeinsames Ergebnis, ohne ihre einzelnen Eingaben offenzulegen. Die Hardware, der sie vertrauen, kann sich unterscheiden.",
+      "contribution": "Sechs Architekturen verbinden vertrauenswürdige Ausführung, homomorphe Schwellwertverschlüsselung und Oblivious Transfer. Sie variieren den Schutz bei Datenlieferanten und Aggregator.",
+      "observation": "Ein vertrauenswürdiger Aggregator verändert den kryptografischen Aufwand und die ausgetauschte Chiffretextmenge. Kommunikation ist in den Vergleichen ein wesentlicher Kostenfaktor.",
+      "scope": "Die Evaluation nutzt getrennte Prozesse auf einem Server und ein semi-ehrliches Bedrohungsmodell. TEE-Seitenkanäle sind ausgeschlossen; es sind keine Messungen eines Weitverkehrsnetzes."
+    },
+    {
+      "title": "Verschlüsselte Datensätze abfragen",
+      "question": "Eine Anwendung muss vertrauliche Daten filtern und dabei eine gewöhnliche Datenbank-Engine behalten.",
+      "contribution": "BlindexTEE führt einen Rust-Proxy in einer vertraulichen AMD-SEV-SNP-VM aus. MySQL filtert blinde Indizes; der vertrauenswürdige Proxy prüft die gefundenen Kandidaten.",
+      "observation": "Der Proxy ermöglicht nützliche Filter, ohne die gesamte Datenbank-Engine in die vertrauenswürdige Umgebung zu verlagern. Der Mehraufwand hängt von Abfrage und Datensatzgrösse ab.",
+      "scope": "Client und Proxy gelten als vertrauenswürdig. Rollback, Dienstverweigerung und TEE-Seitenkanäle sind ausgeschlossen. Filter auf verschlüsselten Spalten schränken auch serverseitige Aggregate ein."
+    },
+    {
+      "title": "Datentransfers können die Beschleunigung aufheben",
+      "question": "Die Verlagerung von Berechnungen in den Speicher verspricht mehr Parallelität. Eingaben und Ergebnisse müssen dennoch übertragen werden.",
+      "contribution": "Der Erfahrungsbericht untersucht Polynomoperationen auf UPMEM-Prozessoren und ausgewählte Integrationen in OpenFHE und HElib.",
+      "observation": "Ein schnellerer Rechenkern beschleunigt nicht zwingend die gesamte Operation. Transfers zwischen Host und Speicher können die Gewinne paralleler Berechnung übersteigen.",
+      "scope": "Das Ergebnis hängt von Hardware, Arbeitslast und Transferhäufigkeit ab. Es lässt sich nicht auf jede PIM-Architektur oder homomorphe Operation übertragen."
+    }
+  ],
+  "directionsTitle": "Sprachen und Architektur",
+  "directionsLead": "Zwei Doktoratsbeiträge untersuchen die Programmierung und Organisation der Komponenten.",
+  "directions": [
+    {
+      "title": "Ein Programm, zwei sichere Ausführungsumgebungen",
+      "text": "Eine vorläufige domänenspezifische Sprache nutzt einen gemeinsamen Syntaxbaum für FHE- und TEE-Interpreter. Ein Kovarianzbeispiel zeigt den Ansatz; verschlüsselter Kontrollfluss und breitere Skalierbarkeit bleiben Forschungsfragen."
+    },
+    {
+      "title": "Eine speicherzentrierte Softwarearchitektur",
+      "text": "Ein PhD-Forum-Beitrag trennt Anwendungen, sichere Protokolle, Datenorchestrierung und DPU-Berechnung in vier Schichten. Vorläufige Experimente motivieren weniger Transfers durch Kompression und Deduplizierung."
+    }
+  ],
+  "resourcesTitle": "Code und Referenzen",
+  "resourcesLead": "Begleitsoftware, Forschungsartefakte und Bibliografie der P4-Publikationen.",
+  "codeTitle": "Polynom-Microbenchmarks für PIM",
+  "codeDescription": "Microbenchmarks zur SRDS-2024-Studie: Addition, Multiplikation und Faltung auf CPU und UPMEM. Die Anleitungen decken reale oder emulierte PIM-Hardware ab.",
+  "openCode": "Code ansehen",
+  "bibliographyTitle": "Bibliografie der P4-Publikationen",
+  "bibliographyDescription": "Ausgewählte P4-Publikationen mit DOI und Links zu offenen Fassungen im BibTeX-Format.",
+  "downloadBib": "BibTeX herunterladen",
+  "publicationsTitle": "Artikel und offene Fassungen",
+  "filterWP": "Arbeitspaket",
+  "allWPs": "Alle Arbeitspakete",
+  "searchPapers": "Titel, Autor oder Stichwort…",
+  "filters": "Filter",
+  "sortPapers": "Publikationen sortieren",
+  "newest": "Neueste zuerst",
+  "oldest": "Älteste zuerst",
+  "alphabetical": "Titel A–Z",
+  "noResults": "Keine Veröffentlichung entspricht diesen Filtern.",
+  "hasCode": "Code verfügbar",
+  "clearFilters": "Filter zurücksetzen",
+  "pipelineTitle": "Ein Ablauf umfasst mehr als eine geschützte Operation",
+  "pipelineLead": "Vertrauen, Platzierung und Offenlegung müssen gemeinsam betrachtet werden. Das Schema zeigt die Entwurfsfragen des Projekts.",
+  "pipeline": [
+    {
+      "title": "Eingaben schützen",
+      "text": "Festlegen, wer Daten liefert, welchen Beteiligten vertraut wird und was jeder erfahren darf."
+    },
+    {
+      "title": "Berechnungen platzieren",
+      "text": "Geschützte Ausführung oder Kryptografie wählen und die Transferkosten zwischen Ressourcen berücksichtigen."
+    },
+    {
+      "title": "Ergebnis kontrollieren",
+      "text": "Operationen zusammensetzen und prüfen, was die Ausgabe im gewählten Datenschutzmodell preisgibt."
+    }
+  ],
+  "projectNextTitle": "Publikationen und Software",
+  "projectNextText": "Veröffentlichte Evaluationen und Begleitcode sind unter Publikationen zusammengestellt.",
+  "teamContextTitle": "Forschung am IIUN",
+  "teamContextText": "P4 ist am Institut für Informatik der Naturwissenschaftlichen Fakultät der Universität Neuenburg angesiedelt.",
+  "biographies": [
+    "Pascal Felber ist Professor für Informatik an der Universität Neuenburg. Er ist auf verteilte und nebenläufige Systeme spezialisiert und erforscht insbesondere deren Zuverlässigkeit und Sicherheit. Seit 2004 hat er an rund 20 Forschungsprojekten mitgewirkt, die von der Europäischen Union und dem Schweizerischen Nationalfonds gefördert wurden. Als Projektleiter von P4 leitet er die Forschung zur sicheren und effizienten Verarbeitung sensibler Daten in verteilten Systemen.",
+    "Valerio Schiavoni ist Titularprofessor in der Forschungsgruppe für komplexe Systeme an der Universität Neuenburg. Seine Forschungsschwerpunkte sind verteilte Systeme, Sicherheit und Datenmanagement. Seit 2010 hat er an mehr als zehn schweizerischen und europäischen Forschungsprojekten mitgewirkt, mehrere davon als Projektleiter oder Co-Leiter. Er hat Doktorarbeiten zu vertrauenswürdiger Ausführung und zur Sicherheit verteilter Systeme mitbetreut. Als wissenschaftlicher Berater von P4 begleitet er die Forschung zum Schutz sensibler Daten während der Verarbeitung.",
+    "Romain de Laage erwarb seinen Ingenieurabschluss in Computersystemen und Netzwerken an der Université de technologie de Compiègne in Frankreich. In seiner Doktorarbeit bei P4 verbindet er Kryptografie mit vertrauenswürdiger Ausführung. Er entwickelt Programmierwerkzeuge für hybride Berechnungen und untersucht Protokolle zur sicheren Aggregation.",
+    "Mpoki Mwaisela erwarb einen Bachelor in Computer Engineering an der Universität Dar es Salaam in Tansania und einen Master in Informatik (MoSIG) an der Grenoble INP – Ensimag in Frankreich. In seiner Doktorarbeit bei P4 untersucht er, wie Berechnungen im Speicher vertrauliche Informationsabfragen und homomorphe Verschlüsselung beschleunigen können.",
+    "Louis Vialar erwarb seinen Bachelor und Master in Informatik an der EPFL in Lausanne, Schweiz. Im Masterstudium spezialisierte er sich auf Computersicherheit. Vor seiner Promotion arbeitete er als Ingenieur für Rapid Prototyping bei Kudelski Security und entwickelte Webanwendungen bei Apptitude. In seiner Doktorarbeit bei P4 kombiniert er vertrauenswürdige Ausführung mit durchsuchbarer Verschlüsselung für SQL-Abfragen auf verschlüsselten Daten."
+  ],
+  "relatedWork": "Zugehörige P4-Forschung",
+  "contactGuideTitle": "Anfragen",
+  "contactGuideText": "Eine kurze Beschreibung des Problems, der Daten und der Systemgrenzen hilft dem Team, Ihre Anfrage zuzuordnen.",
+  "contactTopics": [
+    {
+      "title": "Forschung und Zusammenarbeit",
+      "text": "Ein Systemproblem, einen wissenschaftlichen Bezug oder eine mögliche Zusammenarbeit besprechen.",
+      "subject": "P4 Forschungsanfrage"
+    },
+    {
+      "title": "Artikel und Experimente",
+      "text": "Fragen zu einer Veröffentlichung, ihren Annahmen oder den beschriebenen Experimenten stellen.",
+      "subject": "P4 Publikationen und Experimente"
+    },
+    {
+      "title": "Projektinformationen",
+      "text": "Informationen zu Umfang, Organisation oder Förderung des Projekts anfordern.",
+      "subject": "P4 Projektinformationen"
+    }
+  ],
+  "writeTo": "Schreiben an",
+  "copyEmail": "E-Mail kopieren",
+  "copiedEmail": "E-Mail kopiert",
+  "copyUnavailable": "Die obige E-Mail-Adresse auswählen und kopieren.",
+  "locationCaption": "Neuenburg, Schweiz",
+  "paperKinds": [
+    "Evaluierte Architekturen",
+    "Vorläufiger Sprachprototyp",
+    "Datenbankprototyp",
+    "Hardware-Erfahrungsbericht",
+    "Doktorats-Forschungsentwurf"
+  ],
+  "evaluationNav": "Evaluation",
+  "narrative": {
+    "title": "Vertrauliche Daten auf gemeinsamer Infrastruktur",
+    "lead": "P4 untersucht die Verarbeitung sensibler Daten auf Geräten und in Cloud-Systemen. Das Projekt verbindet vertrauenswürdige Hardware und Kryptografie und berücksichtigt sowohl Datenschutzgarantien als auch Rechenkosten.",
+    "flowAria": "Getrennte Datenlieferanten senden geschützte Eingaben an eine gemeinsame Berechnung, die ein Ergebnis nach einer definierten Datenschutzregel erzeugt.",
+    "research": "Veröffentlichte Forschung",
+    "researchLead": "Entdecken Sie veröffentlichte Systeme, Experimente und Forschungsrichtungen des Projekts.",
+    "shortFindings": [
+      "Architekturen für sichere Aggregation setzen an unterschiedlichen Stellen Vertrauen voraus. Der Vergleich misst die Folgen für Kryptografie und Kommunikation.",
+      "BlindexTEE erlaubt MySQL, verschlüsselte Datensätze über blinde Indizes zu filtern. Ein vertrauenswürdiger Proxy prüft die gefundenen Kandidaten.",
+      "UPMEM-Experimente zeigen, warum Transfers zwischen Host und Speicher in die Bewertung einer Beschleunigung einbezogen werden müssen."
+    ],
+    "teamTitle": "Das P4-Team",
+    "methods": "Methoden und Plattformen",
+    "shortTitles": [
+      "Vertrauenswürdige Ausführung und Kryptografie verbinden",
+      "Verschlüsselte Datenbanken abfragen",
+      "Speichertransfers berücksichtigen"
+    ],
+    "workPackages": "Arbeitspakete",
+    "projectLabel": "SNF-Forschungsprojekt / 215216"
+  }
+}

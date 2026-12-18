@@ -1,0 +1,264 @@
+{
+  "home": "Home",
+  "project": "Progetto",
+  "results": "Pubblicazioni",
+  "team": "Gruppo",
+  "contact": "Contatti",
+  "skip": "Vai al contenuto",
+  "nav": "Navigazione",
+  "language": "Lingua",
+  "menu": "Menu",
+  "back": "Torna in alto",
+  "university": "Università di Neuchâtel",
+  "institute": "Istituto di informatica",
+  "funder": "Fondo nazionale svizzero per la ricerca scientifica",
+  "grant": "Sussidio FNS",
+  "projectFunding": "Finanziamento di progetti",
+  "programme": "Programma di ricerca",
+  "overview": {
+    "about": "Il progetto",
+    "objectives": "Obiettivi di ricerca",
+    "work": "Esplora i pacchetti di lavoro",
+    "selected": "Pubblicazioni selezionate",
+    "team": "Gruppo di ricerca",
+    "motivation": "La diffusione del cloud computing e dell’edge computing ha cambiato profondamente il modo in cui le organizzazioni archiviano ed elaborano i dati sensibili. Sempre più spesso, calcoli tradizionalmente eseguiti in ambienti fidati vengono affidati a infrastrutture di terzi, con rischi significativi per la sicurezza e la riservatezza. Tecniche crittografiche come la crittografia omomorfa consentono di eseguire calcoli su dati cifrati, ma il loro elevato costo computazionale ne limita spesso l’impiego pratico.",
+    "approach": "Il progetto Practical Privacy-Preserving Processing (P4) mira a sviluppare tecniche efficienti per elaborare dati sensibili su infrastrutture non fidate. Combinando tecnologie hardware emergenti e tecniche crittografiche, P4 studia i compromessi tra sicurezza e prestazioni lungo tutto il percorso dai dispositivi periferici ai centri dati del cloud."
+  },
+  "heroCopy": "P4 studia come elaborare dati sensibili su dispositivi e sistemi cloud. Combina hardware fidato e crittografia, considerando insieme le garanzie di riservatezza e il costo delle elaborazioni.",
+  "explore": "Esplora il progetto",
+  "seeResults": "Vedi le pubblicazioni",
+  "figure": "Fig.",
+  "figTitle": "Anatomia di un processore fidato",
+  "figType": "Vista esplosa",
+  "host": "Istituzione ospitante",
+  "period": "Durata del progetto",
+  "funding": "Finanziamento approvato",
+  "pillarsKicker": "Programma di ricerca",
+  "diagram": {
+    "title": "Sinergie di ricerca",
+    "names": [
+      "Calcolo confidenziale",
+      "Calcolo incentrato sulla memoria",
+      "Calcolo ibrido"
+    ],
+    "edges": [
+      "Le garanzie di sicurezza di un ambiente di esecuzione fidato determinano quali dati si possono elaborare vicino alla memoria e quali devono rimanere cifrati al di fuori del perimetro di fiducia.",
+      "Quando la larghezza di banda della memoria limita le prestazioni delle operazioni crittografiche, il calcolo parallelo vicino alla memoria può ridurre i tempi di esecuzione. Un esempio è l’aritmetica polinomiale nella cifratura omomorfa.",
+      "I protocolli ibridi possono usare la crittografia per proteggere i dati scambiati tra i partecipanti e l’esecuzione fidata per isolare le operazioni che richiedono accesso ai dati in chiaro."
+    ]
+  },
+  "packages": [
+    {
+      "short": "Calcolo confidenziale",
+      "name": "Calcolo confidenziale",
+      "goal": "Studiamo come gli ambienti di esecuzione fidati possano proteggere i dati sensibili durante il calcolo anche quando il sistema operativo non è affidabile.",
+      "desc": "Stabilire una relazione di fiducia tra dispositivi periferici e server cloud basati su hardware diversi.",
+      "detail": "Il trattamento di dati sensibili su infrastrutture non fidate può esporre tali dati a minacce provenienti da software di sistema privilegiato, inclusi sistemi operativi e hypervisor. Il calcolo confidenziale affronta questo problema mediante ambienti di esecuzione fidati (TEE), in cui l’hardware garantisce l’isolamento del codice e dei dati durante l’esecuzione. Il WP1 studia come utilizzare questi ambienti per proteggere i dati sensibili su piattaforme eterogenee, dai dispositivi periferici ai server cloud.",
+      "topics": "Avvio sicuro · Attestazione remota · Canali protetti",
+      "question": "Come verificare quale codice viene eseguito su un dispositivo remoto?"
+    },
+    {
+      "short": "Calcolo incentrato sulla memoria",
+      "name": "Calcolo incentrato sulla memoria a tutela della riservatezza",
+      "goal": "Studiamo come il calcolo in memoria o in prossimità di essa possa attenuare gli effetti della larghezza di banda limitata sui protocolli per la tutela della riservatezza che elaborano grandi volumi di dati.",
+      "desc": "Usare il calcolo in memoria per attenuare i limiti di larghezza di banda.",
+      "detail": "Molte tecniche per la tutela della riservatezza, come il calcolo multiparte sicuro (MPC) e la cifratura omomorfa (HE), richiedono accessi frequenti a grandi volumi di dati. Nelle architetture convenzionali, la larghezza di banda limitata tra CPU e memoria principale crea un collo di bottiglia noto come memory wall. Il WP2 studia come il calcolo incentrato sulla memoria possa attenuare questo limite e accelerare i calcoli che tutelano la riservatezza.",
+      "topics": "IM-PIR · PIM-CACHE · OpenFHE · HElib",
+      "question": "Quando è più veloce elaborare i dati dove si trovano?"
+    },
+    {
+      "short": "Calcolo ibrido",
+      "name": "Calcolo ibrido per la tutela della riservatezza",
+      "goal": "Studiamo come combinare crittografia ed esecuzione fidata per soddisfare i requisiti di sicurezza limitando il costo computazionale aggiuntivo.",
+      "desc": "Combinare operazioni protette in un flusso di lavoro che soddisfi i requisiti di riservatezza dell’applicazione.",
+      "detail": "Le tecniche per la tutela della riservatezza differiscono per le garanzie di sicurezza, i costi computazionali aggiuntivi e i requisiti hardware. Le tecniche crittografiche come la cifratura completamente omomorfa (FHE) consentono di eseguire calcoli su dati cifrati, mentre gli ambienti di esecuzione fidati (TEE) sfruttano l’hardware per proteggere i dati durante l’esecuzione. Il WP3 studia come combinare questi approcci complementari per eseguire in modo efficiente calcoli che tutelano la riservatezza e soddisfano diversi requisiti di sicurezza e prestazioni.",
+      "topics": "Aggregazione sicura · Calcolo ibrido · Progettazione dei flussi di lavoro",
+      "question": "Come scegliere la protezione più adatta a ogni fase del calcolo?"
+    }
+  ],
+  "detailLink": "Approfondisci il pacchetto di lavoro",
+  "latest": "Pubblicazione in evidenza",
+  "allResults": "Tutte le pubblicazioni",
+  "reading": "Leggi l’articolo",
+  "projectTitle": "Il progetto P4",
+  "projectQuestion": "Come trattare dati sensibili su infrastrutture che non si controllano?",
+  "relatedPapers": "Pubblicazioni correlate",
+  "projectLead": "P4 studia come combinare ambienti di esecuzione fidati e tecniche crittografiche per proteggere i dati sensibili durante il calcolo su infrastrutture non fidate. L’obiettivo è sviluppare soluzioni pratiche per la tutela della riservatezza che concilino sicurezza ed efficienza computazionale.",
+  "problem": "La domanda di ricerca",
+  "problemTitle": "Obiettivi di ricerca",
+  "problemText": "L’obiettivo è un sistema integrato per elaborare dati tutelandone la privacy su risorse edge e cloud. La progettazione considera quali componenti sono fidati, dove eseguire le operazioni e come trasferire i dati tra le risorse.",
+  "problemText2": "La valutazione riguarda l’intero flusso: protezione di input e output, ipotesi sui componenti, costi di esecuzione e di comunicazione.",
+  "question": "Domanda di ricerca",
+  "focus": "Temi",
+  "roadmap": "Tappe previste",
+  "roadmapIntro": "Il piano iniziale prevede quattro tappe in 48 mesi.",
+  "month": "Mese",
+  "milestones": [
+    [
+      "Architettura",
+      "Definire l’architettura comune e realizzare i prototipi dei componenti principali."
+    ],
+    [
+      "Primo prototipo integrato",
+      "Collegare i primi ambienti di esecuzione fidati, gli operatori e i canali di comunicazione protetti."
+    ],
+    [
+      "Integrazione da un capo all’altro",
+      "Integrare ambienti di esecuzione, operatori e algoritmi e progettare il caso d’uso dimostrativo."
+    ],
+    [
+      "Messa in opera e valutazione",
+      "Mettere in funzione il prototipo integrato e valutare un flusso di lavoro distribuito su dati reali."
+    ]
+  ],
+  "resultsTitle": "Pubblicazioni",
+  "resultsLead": "Pubblicazioni del progetto P4, sintesi e codice disponibile.",
+  "openText": "Testo ad accesso libero",
+  "publisher": "Editore",
+  "publicationsLabel": "Pubblicazioni",
+  "allYears": "Tutti gli anni",
+  "filter": "Filtra per anno",
+  "summaryLabel": "Sintesi",
+  "paperLabel": "Articolo",
+  "codeLabel": "Codice",
+  "paperSummaries": {
+    "aggregation": [
+      {
+        "label": "Motivazione",
+        "text": "L’aggregazione sicura consente a più partecipanti di calcolare un risultato comune senza rivelare i propri dati individuali. Tuttavia, le soluzioni puramente crittografiche possono comportare costi di calcolo elevati, soprattutto per grandi quantità di dati. Gli ambienti di esecuzione fidati (TEE) offrono un’alternativa più efficiente, ma la disponibilità dell’hardware e la fiducia che i partecipanti vi ripongono possono limitarne l’adozione. Questi limiti motivano il ricorso ad approcci ibridi adatti a diversi requisiti di sicurezza e ambienti di calcolo."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo e valutiamo diverse architetture di aggregazione sicura che combinano tecniche crittografiche e TEE. Il nostro approccio tiene conto delle diverse capacità hardware dei partecipanti e dei loro requisiti di fiducia. Studiamo come combinare queste tecnologie per proteggere sia i dati individuali sia le richieste riservate, analizzando i compromessi tra sicurezza e prestazioni."
+      }
+    ],
+    "dsl": [
+      {
+        "label": "Motivazione",
+        "text": "La crittografia completamente omomorfa (FHE) e gli ambienti di esecuzione fidati (TEE) offrono due modi per proteggere i dati sensibili durante il calcolo. Ogni tecnologia ha requisiti e limiti di programmazione specifici. Per passare da una tecnologia all’altra, gli sviluppatori devono spesso adattare o riscrivere gli algoritmi. Questo rende difficile creare applicazioni che funzionino in diversi ambienti di calcolo sicuro."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo un linguaggio specifico di dominio (DSL) che consente agli sviluppatori di scrivere un calcolo una sola volta e di eseguirlo con la FHE o in un TEE, a seconda della tecnologia disponibile. Il linguaggio offre un’interfaccia di programmazione comune che nasconde le differenze tra le due tecnologie. Gli sviluppatori possono così concentrarsi sul calcolo senza dover mantenere implementazioni separate."
+      }
+    ],
+    "blindex": [
+      {
+        "label": "Motivazione",
+        "text": "La cifratura impedisce al server della banca dati di leggere i valori sensibili, ma complica anche le ricerche più semplici. Per trovare tutti i record che contengono un determinato valore, un intermediario fidato potrebbe dover recuperare e decifrare ogni riga. Il costo di questa operazione cresce con le dimensioni della banca dati."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo BlindexTEE, un proxy per banche dati che opera in un ambiente di esecuzione fidato (TEE). Per ogni valore su cui effettuare ricerche, il proxy crea un breve codice chiamato indice cieco. Il server usa questi codici per individuare le possibili corrispondenze senza conoscere i valori originali. Poiché valori diversi possono condividere lo stesso codice, il proxy decifra le righe candidate nel TEE e restituisce solo le corrispondenze esatte."
+      }
+    ],
+    "pim": [
+      {
+        "label": "Motivazione",
+        "text": "La crittografia omomorfa (HE) consente di eseguire calcoli sui dati cifrati senza decifrarli. Tuttavia, le elevate esigenze di calcolo e memoria ne limitano l’adozione pratica. Molti studi hanno esaminato gli acceleratori hardware per ridurre i costi di calcolo. Il costo dei trasferimenti di dati tra memoria e processore ha ricevuto meno attenzione."
+      },
+      {
+        "label": "Approccio proposto",
+        "text": "Studiamo come l’elaborazione in memoria (Processing-in-Memory, PIM) possa accelerare la crittografia omomorfa avvicinando il calcolo ai dati. Valutiamo su hardware UPMEM le operazioni polinomiali alla base della HE e integriamo il PIM in due diffuse librerie di crittografia omomorfa, OpenFHE e HElib. La nostra valutazione mostra che i trasferimenti di dati tra il sistema host e le unità di elaborazione limitano significativamente le prestazioni complessive."
+      }
+    ],
+    "forum": [
+      {
+        "label": "Motivazione",
+        "text": "La crittografia omomorfa (HE) e il calcolo sicuro tra più parti (SMPC) consentono di elaborare dati sensibili preservandone la riservatezza. Tuttavia, le operazioni crittografiche sottostanti richiedono numerosi calcoli e trasferimenti di dati. Gli acceleratori hardware attuali riducono soprattutto i costi di calcolo. I trasferimenti tra processori e memoria continuano a limitare le prestazioni."
+      },
+      {
+        "label": "Soluzione proposta",
+        "text": "Proponiamo un’architettura che sfrutta l’elaborazione in memoria (Processing-in-Memory, PIM) per accelerare i calcoli che preservano la riservatezza dei dati. L’architettura combina protocolli di calcolo sicuro esistenti con processori integrati nella memoria per eseguire le operazioni crittografiche in parallelo vicino ai dati. Prevede inoltre la compressione dei dati per ridurre il costo delle comunicazioni tra il sistema host e le unità di elaborazione in memoria."
+      }
+    ]
+  },
+  "teamTitle": "Il team di P4",
+  "teamLead": "Ricercatori dell’Istituto di informatica (IIUN) dell’Università di Neuchâtel, guidati dal prof.\u00a0Pascal\u00a0Felber.",
+  "teamDepartment": "Istituto di informatica (IIUN)",
+  "leadership": "Direzione del progetto",
+  "doctoral": "Dottorandi",
+  "pi": "Responsabile del progetto",
+  "advisor": "Consulente scientifico",
+  "student": "Dottorando",
+  "since": "dal",
+  "uniProfile": "Profilo universitario",
+  "website": "Sito web",
+  "grantProfile": "Profilo FNS",
+  "faculty": "Facoltà di scienze",
+  "contactTitle": "Contatti",
+  "contactLead": "Per domande su P4, sulla ricerca o su una possibile collaborazione, puoi contattare il gruppo scientifico a Neuchâtel.",
+  "newTab": "(si apre in una nuova scheda)",
+  "writeEmail": "Scrivi un’e-mail",
+  "mapLink": "Vedi sulla mappa",
+  "country": "Svizzera",
+  "email": "E-mail",
+  "address": "Indirizzo dell’istituto",
+  "visit": "Sito dell’istituto",
+  "record": "Scheda ufficiale del sussidio",
+  "aboutGrant": "Dettagli del finanziamento",
+  "grantDates": "1 febbraio 2024 – 31 gennaio 2028",
+  "foot": "Ricerca su come proteggere i dati sensibili durante l’elaborazione.",
+  "homeAria": "Pagina iniziale di P4",
+  "place": "Neuchâtel, Svizzera",
+  "explorer": "Luoghi del calcolo",
+  "explorerTitle": "Il calcolo sulle diverse piattaforme",
+  "explorerLead": "Confrontiamo il calcolo sulla CPU e in memoria quando la larghezza di banda limita le prestazioni.",
+  "locations": [
+    [
+      "Processore",
+      "In un ambiente fidato",
+      "Un dispositivo periferico può verificare una misurazione sensibile in un’area isolata dall’hardware. A un verificatore remoto serve una prova di quale codice vi sia in esecuzione."
+    ],
+    [
+      "Memoria",
+      "Vicino ai dati",
+      "Ogni unità elabora la propria partizione locale in parallelo con le altre."
+    ]
+  ],
+  "openGrant": "Vedi il sussidio",
+  "typeLabel": "Pacchetto di lavoro",
+  "timeline": {
+    "title": "Cronologia del progetto",
+    "years": {
+      "2024": "Architettura del sistema e primi prototipi",
+      "2025": "Primo prototipo integrato",
+      "2026": "Integrazione end-to-end e scelta del caso d’uso",
+      "2027": "Distribuzione e valutazione su dati reali",
+      "2028": "Fine del finanziamento del FNS il 31 gennaio"
+    }
+  },
+  "workPlan": "Piano di ricerca",
+  "details": "Dettagli",
+  "institutionsKicker": "Sede e finanziamento",
+  "institutionsTitle": "Ricerca all’Università di Neuchâtel",
+  "institutionsLead": "P4 ha sede a Neuchâtel, in Svizzera, con il sostegno del Fondo nazionale svizzero per la ricerca scientifica.",
+  "hostDescription": "P4 è ospitato dall’Istituto di informatica della Facoltà di scienze. La ricerca combina sistemi distribuiti, esecuzione fidata ed elaborazione dei dati su dispositivi edge e server cloud.",
+  "fundingDescription": "P4 è finanziato dal Fondo nazionale svizzero per la ricerca scientifica attraverso il progetto approvato 215216. Il finanziamento sostiene la ricerca sull’elaborazione pratica dei dati con tutela della privacy nei sistemi distribuiti.",
+  "leadershipTitle": "Direzione del progetto e ricerca dottorale",
+  "leadershipLead": "Pascal Felber dirige P4 come responsabile del progetto, con Valerio Schiavoni come consulente scientifico. Romain de Laage, Mpoki Mwaisela e Louis Vialar svolgono la ricerca dottorale nei tre pacchetti di lavoro. Peterson Yuhala ha contribuito come ricercatore post-doc fino a dicembre 2025.",
+  "viewTeam": "Il team",
+  "approachTitle": "Dall’esecuzione fidata ai flussi di lavoro distribuiti",
+  "approachLead": "P4 combina ricerca sui sistemi e progettazione di algoritmi. I tre pacchetti di lavoro studiano congiuntamente ambiente di esecuzione, operatori di elaborazione e algoritmi, per esaminare le ipotesi sulla privacy lungo un intero flusso di lavoro.",
+  "runtimeMethods": "Fortress isola i componenti dei driver che accedono ai dati delle periferiche. BlindexTEE usa indici ciechi per individuare i record candidati in un database cifrato e verifica le corrispondenze esatte in un TEE. L’attestazione remota consente di verificare l’identità del software eseguito in un TEE. Il WP1 studia come estendere questa verifica a dispositivi periferici e server cloud eterogenei.",
+  "operatorMethods": "IM-PIR applica questo approccio al recupero privato di informazioni distribuendo la scansione del database tra più unità di calcolo in memoria. PIM-CACHE evita di copiare i dati già presenti sulle unità e comprime quelli rimanenti. Nei nostri esperimenti con OpenFHE e HElib su hardware UPMEM, il tempo di copia degli input e dei risultati tra host e unità poteva superare il tempo risparmiato con il calcolo parallelo.",
+  "algorithmMethods": "HyPPoComp offre un linguaggio specifico e un ambiente di esecuzione per eseguire lo stesso calcolo in un ambiente fidato oppure su dati cifrati mediante cifratura completamente omomorfa. Lo studio sull’aggregazione sicura confronta architetture che combinano crittografia ed esecuzione fidata per proteggere i singoli contributi e le interrogazioni riservate quando i partecipanti dispongono di hardware e requisiti di fiducia diversi.",
+  "evaluationTitle": "Valutazione della sicurezza e dei costi di esecuzione",
+  "evaluationText": "Il gruppo prevedeva di provare un flusso di lavoro completo su dati reali, misurare il tempo di esecuzione complessivo e valutare sicurezza e prestazioni al crescere del sistema.",
+  "expectedOutputsTitle": "Risultati previsti dalla ricerca",
+  "expectedOutputsText": "L’obiettivo era riunire esecuzione fidata, elaborazione dei dati e algoritmi crittografici in un prototipo e pubblicare il software come open source.",
+  "formerResearcher": "Ex ricercatore postdottorale",
+  "formerPostdoc": "Ricercatore postdottorale · fino a dicembre 2025",
+  "formerMembers": "Ex membri",
+  "artifactsTitle": "Artifact di ricerca",
+  "artifactLead": "Software e risorse a supporto della ricerca P4.",
+  "artifactCode": "Codice (GitLab, accesso richiesto)",
+  "fortressArtifact": "Fortress protegge i dati delle periferiche IoT con Arm TrustZone e OP-TEE. Qui sono collegati l’articolo e il repository associato.",
+  "closeFigure": "Chiudi figura",
+  "figureFullSize": "Apri la figura a dimensione intera",
+  "originalDiagram": "Schema di architettura originale",
+  "figureSources": "Fonti delle figure e licenze",
+  "languageName": "Italiano",
+  "department": "Istituto di informatica (IIUN)",
+  "publicationLabel": "Pubblicazione"
+}

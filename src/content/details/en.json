@@ -1,0 +1,150 @@
+{
+  "onPage": "On this page",
+  "institutionLink": "Host and funding",
+  "researchHighlights": "Research in practice",
+  "highlightsTitle": "From a private input to a useful result",
+  "highlightsLead": "P4 examines concrete systems problems. These studies connect the project’s research questions to implemented prototypes and experiments.",
+  "exploreFinding": "Read the findings",
+  "findingsTitle": "Experimental studies",
+  "findingsLead": "Three studies illustrate the choices involved in protected computation. The observations below belong to the experiments reported in each paper.",
+  "contributionLabel": "Contribution",
+  "observationLabel": "Observation",
+  "scopeLabel": "Scope and limits",
+  "sourcePaper": "Source paper",
+  "cases": [
+    {
+      "title": "Secure aggregation, different trust assumptions",
+      "question": "Several parties need a joint result while keeping their individual inputs private. The hardware they trust may differ.",
+      "contribution": "Six architectures combine trusted execution, threshold homomorphic encryption and oblivious transfer. They vary the protection available to data providers and the aggregator.",
+      "observation": "Choosing a trusted aggregator changes cryptographic work and the amount of ciphertext exchanged. Communication is a major cost in the reported comparisons.",
+      "scope": "The evaluation uses separate processes on one server and a semi-honest threat model. TEE side channels are excluded; these are not measurements of a wide-area deployment."
+    },
+    {
+      "title": "Queries over encrypted records",
+      "question": "An application needs to filter confidential data while retaining an ordinary database engine.",
+      "contribution": "BlindexTEE places a Rust proxy in an AMD SEV-SNP confidential VM. MySQL filters blind indices; the trusted proxy checks the candidate records.",
+      "observation": "The proxy preserves useful filtering without moving the whole database engine into the trusted environment. Its overhead varies with query and record size.",
+      "scope": "The client and proxy are trusted. Rollback, denial-of-service and TEE side channels are outside the model. Encrypted-column filters also constrain server-side aggregates."
+    },
+    {
+      "title": "Data movement can outweigh acceleration",
+      "question": "Moving computation into memory promises more parallelism, but inputs and results still have to travel.",
+      "contribution": "The experience report evaluates polynomial operations on UPMEM processors and selected integrations with OpenFHE and HElib.",
+      "observation": "A faster kernel does not necessarily make the full operation faster. Host-to-memory transfers can outweigh the gains from parallel computation.",
+      "scope": "The outcome depends on hardware, workload and transfer frequency. It cannot be generalised to every PIM architecture or homomorphic-encryption operation."
+    }
+  ],
+  "directionsTitle": "Languages and architecture",
+  "directionsLead": "Two doctoral contributions explore how the components can be programmed and organised.",
+  "directions": [
+    {
+      "title": "One program, two secure backends",
+      "text": "A preliminary domain-specific language uses a common syntax tree for FHE and TEE interpreters. A covariance example demonstrates the approach; encrypted control flow and wider scalability remain constraints to investigate."
+    },
+    {
+      "title": "A memory-centric software architecture",
+      "text": "A PhD Forum paper separates applications, secure protocols, data orchestration and DPU computation into four layers. Preliminary experiments motivate reducing transfers through compression and deduplication."
+    }
+  ],
+  "resourcesTitle": "Code and references",
+  "resourcesLead": "Companion software, research artifacts and the bibliography of P4 publications.",
+  "codeTitle": "PIM polynomial microbenchmarks",
+  "codeDescription": "Microbenchmarks accompanying the SRDS 2024 study: CPU and UPMEM addition, multiplication and convolution. Build and run instructions cover real or emulated PIM hardware.",
+  "openCode": "Explore the code",
+  "bibliographyTitle": "P4 publication bibliography",
+  "bibliographyDescription": "Selected P4 publications with DOI and open-version links, in BibTeX format.",
+  "downloadBib": "Download BibTeX",
+  "publicationsTitle": "Papers and open versions",
+  "filterWP": "Work package",
+  "allWPs": "All work packages",
+  "searchPapers": "Search by title, author or keyword…",
+  "filters": "Filters",
+  "sortPapers": "Sort publications",
+  "newest": "Newest first",
+  "oldest": "Oldest first",
+  "alphabetical": "Title A–Z",
+  "noResults": "No publications match these filters.",
+  "hasCode": "Code available",
+  "clearFilters": "Clear filters",
+  "pipelineTitle": "A workflow is more than one protected operation",
+  "pipelineLead": "Trust, placement and disclosure have to be considered together. This schematic describes the project’s design questions.",
+  "pipeline": [
+    {
+      "title": "Protect the inputs",
+      "text": "Specify who provides the data, which parties are trusted and what each party may learn."
+    },
+    {
+      "title": "Place the computation",
+      "text": "Choose protected execution or cryptography, then account for the cost of moving data between resources."
+    },
+    {
+      "title": "Control the result",
+      "text": "Compose the operations and examine what the released output reveals under the chosen privacy model."
+    }
+  ],
+  "projectNextTitle": "Publications and software",
+  "projectNextText": "Published evaluations and companion code are collected on Publications.",
+  "teamContextTitle": "Research at IIUN",
+  "teamContextText": "P4 is hosted by the Computer Science Department in the Faculty of Science at the University of Neuchâtel.",
+  "biographies": [
+    "Pascal Felber is Professor of Computer Science at the University of Neuchâtel. He specialises in distributed and concurrent systems, with a focus on reliability and security. Since 2004, he has contributed to approximately 20 research projects funded by the European Union and the Swiss National Science Foundation. As P4’s principal investigator, he leads research on the secure and efficient processing of sensitive data.",
+    "Valerio Schiavoni is a professor in the Complex Systems Group at the University of Neuchâtel. His research focuses on distributed systems, security and data management. Since 2010, he has contributed to more than ten Swiss and European research projects, several as a principal or co-principal investigator. He has co-supervised doctoral research on trusted execution and secure distributed systems. As P4’s scientific advisor, he guides research on protecting sensitive data during computation.",
+    "Romain de Laage earned an engineering degree in computer systems and networks from the Université de technologie de Compiègne in France. His doctoral research in P4 explores how to combine cryptography with trusted execution. He develops programming tools for hybrid computation and studies secure aggregation protocols.",
+    "Mpoki Mwaisela earned a BSc in Computer Engineering from the University of Dar es Salaam in Tanzania and an MSc in Informatics (MoSIG) from Grenoble INP – Ensimag in France. His doctoral research in P4 explores how computing in memory can accelerate private information retrieval and homomorphic encryption.",
+    "Louis Vialar earned his BSc and MSc in Computer Science at EPFL in Lausanne, Switzerland, specialising in computer security during his master’s studies. Before starting his PhD, he worked as a rapid prototyping engineer at Kudelski Security and developed web applications at Apptitude. His doctoral research in P4 combines trusted execution and searchable encryption to support SQL queries over encrypted data."
+  ],
+  "relatedWork": "P4 related research",
+  "contactGuideTitle": "Enquiries",
+  "contactGuideText": "A short description of the problem, the data involved and the system constraints helps the team direct your enquiry.",
+  "contactTopics": [
+    {
+      "title": "Research and collaboration",
+      "text": "Discuss a systems problem, a research connection or a possible collaboration.",
+      "subject": "P4 research enquiry"
+    },
+    {
+      "title": "Papers and experiments",
+      "text": "Ask about a publication, its assumptions or the experiments described in it.",
+      "subject": "P4 publications and experiments"
+    },
+    {
+      "title": "Project information",
+      "text": "Request information about the project’s scope, organisation or funding.",
+      "subject": "P4 project information"
+    }
+  ],
+  "writeTo": "Write to",
+  "copyEmail": "Copy email",
+  "copiedEmail": "Email copied",
+  "copyUnavailable": "Select and copy the email address above.",
+  "locationCaption": "Neuchâtel, Switzerland",
+  "paperKinds": [
+    "Evaluated architectures",
+    "Preliminary language prototype",
+    "Database prototype",
+    "Hardware experience report",
+    "PhD research design"
+  ],
+  "evaluationNav": "Evaluation",
+  "narrative": {
+    "title": "Private data on shared infrastructure",
+    "lead": "P4 studies how to process sensitive data across devices and cloud systems. It combines trusted hardware and cryptography, with equal attention to privacy guarantees and the cost of computation.",
+    "flowAria": "Separate data holders send protected inputs to a shared computation, which produces a result under a defined privacy policy.",
+    "research": "Published research",
+    "researchLead": "Explore the project’s published systems, experiments and research directions.",
+    "shortFindings": [
+      "Secure aggregation architectures place trust in different parts of the system. The comparison measures how those choices affect cryptographic work and communication.",
+      "BlindexTEE lets MySQL filter encrypted records through blind indices. A trusted proxy checks the candidates returned by the database.",
+      "UPMEM experiments show why transfers between the host and memory must be included when assessing acceleration."
+    ],
+    "teamTitle": "The P4 team",
+    "methods": "Methods and targets",
+    "shortTitles": [
+      "Combining trusted execution and cryptography",
+      "Querying encrypted databases",
+      "Accounting for memory transfers"
+    ],
+    "workPackages": "Work packages",
+    "projectLabel": "SNSF research project / 215216"
+  }
+}

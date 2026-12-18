@@ -1,0 +1,91 @@
+[
+  {
+    "name": "Pascal Felber",
+    "role": "pi",
+    "initials": "PF",
+    "email": "pascal.felber@unine.ch",
+    "profile": "https://www.unine.ch/iiun/en/biography/pascal-felber/",
+    "id": "pascal-felber",
+    "portrait": "pascal-felber.jpg",
+    "orcid": "https://orcid.org/0000-0003-1574-6721",
+    "scholar": "https://scholar.google.com/citations?user=Rl7te6EAAAAJ"
+  },
+  {
+    "name": "Valerio Schiavoni",
+    "role": "advisor",
+    "initials": "VS",
+    "email": "valerio.schiavoni@unine.ch",
+    "profile": "https://www.unine.ch/iiun/en/biography/valerio-schiavoni/",
+    "id": "valerio-schiavoni",
+    "portrait": "valerio-schiavoni.jpg",
+    "orcid": "https://orcid.org/0000-0003-1493-6603",
+    "scholar": "https://scholar.google.com/citations?user=sDtC96AAAAAJ"
+  },
+  {
+    "name": "Romain de Laage",
+    "role": "student",
+    "initials": "RL",
+    "profile": "https://dblp.org/pid/405/3442.html",
+    "id": "romain-de-laage",
+    "workPackages": ["WP3"],
+    "portrait": "romain-de-laage-color.webp",
+    "publications": [
+      "hyppocomp",
+      "aggregation",
+      "dsl"
+    ]
+  },
+  {
+    "name": "Mpoki Mwaisela",
+    "role": "student",
+    "initials": "MM",
+    "profile": "https://dblp.org/pid/387/9843.html",
+    "id": "mpoki-mwaisela",
+    "portrait": "mpoki-mwaisela.jpg",
+    "publications": [
+      "pim-cache",
+      "impir",
+      "pim",
+      "forum"
+    ]
+  },
+  {
+    "name": "Louis Vialar",
+    "role": "student",
+    "initials": "LV",
+    "profile": "https://ceyal.me/about/",
+    "id": "louis-vialar",
+    "workPackages": ["WP1"],
+    "portrait": "louis-vialar.jpg",
+    "publications": [
+      "vessel",
+      "blindex"
+    ],
+    "orcid": "https://orcid.org/0009-0006-9875-7635"
+  },
+  {
+    "name": "Peterson Yuhala",
+    "role": "formerPostdoc",
+    "former": true,
+    "initials": "PY",
+    "id": "peterson-yuhala",
+    "profile": "https://yuhala.github.io/",
+    "portrait": "peterson-yuhala.jpg",
+    "participationEnd": "2025-12",
+    "publications": [
+      "pim-cache",
+      "impir",
+      "aggregation",
+      "pim",
+      "fortress"
+    ],
+    "bio": {
+      "en": "Peterson Yuhala earned his PhD in Computer Science at the University of Neuchâtel in Switzerland, where he studied the security and performance of trusted execution environments. He previously completed a master’s in Computer Engineering at the National Advanced School of Engineering in Yaoundé, Cameroon. As a postdoctoral researcher on P4, he applied his expertise in systems security to secure aggregation, in-memory processing and the protection of IoT peripherals. He is now a Postdoctoral Research Fellow at the University of British Columbia in Canada.",
+      "fr": "Peterson Yuhala a obtenu son doctorat en informatique à l’Université de Neuchâtel en Suisse, où il a étudié la sécurité et les performances des environnements d’exécution de confiance. Il avait auparavant obtenu un master en génie informatique à l’École nationale supérieure polytechnique de Yaoundé au Cameroun. Lors de son postdoctorat au sein de P4, il a mis son expertise en sécurité des systèmes au service de l’agrégation sécurisée, du calcul en mémoire et de la protection des périphériques IoT. Il est aujourd’hui chercheur postdoctoral à l’Université de la Colombie-Britannique au Canada.",
+      "it": "Peterson Yuhala ha conseguito il dottorato in informatica all’Università di Neuchâtel in Svizzera, dove ha studiato la sicurezza e le prestazioni degli ambienti di esecuzione fidati. In precedenza aveva conseguito un master in ingegneria informatica presso la National Advanced School of Engineering di Yaoundé in Camerun. Durante il postdottorato in P4 ha applicato le sue competenze in sicurezza dei sistemi all’aggregazione sicura, al calcolo in memoria e alla protezione delle periferiche IoT. Oggi è ricercatore postdottorale presso la University of British Columbia in Canada.",
+      "de": "Peterson Yuhala promovierte in Informatik an der Universität Neuenburg in der Schweiz. Dort untersuchte er die Sicherheit und Leistung vertrauenswürdiger Ausführungsumgebungen. Zuvor hatte er an der National Advanced School of Engineering in Yaoundé, Kamerun, einen Master in Computer Engineering erworben. Als Postdoktorand bei P4 brachte er seine Expertise in Systemsicherheit in die Forschung zu sicherer Aggregation, Berechnungen im Speicher und dem Schutz von IoT-Peripheriegeräten ein. Heute ist er Postdoctoral Research Fellow an der University of British Columbia in Kanada."
+    },
+    "orcid": "https://orcid.org/0000-0002-3371-9228",
+    "scholar": "https://scholar.google.com/citations?user=9s2P3SQAAAAJ"
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "checked": "2026-11-09",
+  "illustrations": {
+    "files": [
+      "hero.svg",
+      "runtime.svg",
+      "operators.svg",
+      "algorithms.svg",
+      "mark.svg"
+    ],
+    "source": "Original P4 hardware vector illustrations retained as editable sources. The current pages use the material illustration family documented below."
+  },
+  "icons": {
+    "directory": "icons/",
+    "source": "Original isometric SVG source, with a blue and slate palette for P4."
+  },
+  "institutional": {
+    "Logo-couleur_700.svg": "User-supplied UniNE colour logo, traced with VTracer.",
+    "unine-logo.png": "Reused from the owner’s CIRCULA website template. Official University of Neuchâtel identity.",
+    "snsf/": "Official SNSF web logos for light and dark backgrounds, supplied in the two SNF_logo_standard_web_color archives. Original SVG files in German, English, French and Italian.",
+    "snsf-logo.png": "Reused from the owner’s CIRCULA website template. Swiss National Science Foundation identity.",
+    "neuchatel.webp": "Neuchâtel image reused from the owner’s CIRCULA website template."
+  },
+  "portraits": [
+    {
+      "name": "Pascal Felber",
+      "portrait": "/assets/people/pascal-felber.jpg",
+      "portraitSource": "https://webdm.unine.ch/media/cache/quarter_width/upload/biography-image/de/27/de2718bc29d71884490d0155607bbf2d1b2b247b4a263521e0.jpg",
+      "profile": "https://www.unine.ch/iiun/en/biography/pascal-felber/"
+    },
+    {
+      "name": "Valerio Schiavoni",
+      "portrait": "/assets/people/valerio-schiavoni.jpg",
+      "portraitSource": "https://webdm.unine.ch/media/cache/quarter_width/upload/biography-image/2a/51/2a51894a9371d9b2659b2b3ccdd9937f4323f79a225f1dd223.jpg",
+      "profile": "https://www.unine.ch/iiun/en/biography/valerio-schiavoni/"
+    },
+    {
+      "name": "Louis Vialar",
+      "portrait": "/assets/people/louis-vialar.jpg",
+      "portraitSource": "https://ceyal.me/me.jpg",
+      "profile": "https://ceyal.me/about/"
+    },
+    {
+      "name": "Mpoki Mwaisela",
+      "portrait": "/assets/people/mpoki-mwaisela.jpg",
+      "portraitSource": "https://www.linkedin.com/posts/mpokimwaisela_graduationday-mosig-grenobleinp-activity-7271246424451780609-VHL_",
+      "profile": "https://github.com/mpokimwaisela"
+    },
+    {
+      "name": "Romain de Laage",
+      "portrait": "/assets/people/romain-de-laage-color.webp",
+      "portraitSource": "Monochrome portrait supplied by the project team. The hover image uses estimated colours.",
+      "profile": "https://romain.delaage.fr",
+      "original": "/assets/people/romain-de-laage.jpg"
+    },
+    {
+      "name": "Peterson Yuhala",
+      "portrait": "/assets/people/peterson-yuhala.jpg",
+      "portraitSource": "https://yuhala.github.io/assets/img/petman.jpg?v=d714cc5c11576720ad1a83e78e04d9be",
+      "profile": "https://yuhala.github.io/"
+    }
+  ],
+  "identity": {
+    "mark.svg": "Layered P4 processor mark restored from the earlier illustrated design, with a green cover and blue core.",
+    "data-path.svg": "Original vector illustration of protected inputs, shared computation and a controlled result. The artwork has no embedded captions; each page supplies an accessible description."
+  },
+  "materialIllustrations": {
+    "directory": "illustrations/",
+    "subjects": [
+      "processor",
+      "aggregation",
+      "database",
+      "memory"
+    ],
+    "format": "WebP, two sizes per subject. Conceptual illustrations of computing hardware."
+  },
+  "researchFigures": {
+    "directory": "research/",
+    "credits": "See src/content/research-media.json for authors, figure numbers, source URLs and licenses."
+  },
+  "fonts": {
+    "directory": "fonts/",
+    "family": "Gellix",
+    "copyright": "Copyright © 2017 by Martin Vácha. All rights reserved."
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "home": "Startseite",
+  "project": "Projekt",
+  "results": "Publikationen",
+  "team": "Team",
+  "contact": "Kontakt",
+  "skip": "Zum Inhalt springen",
+  "nav": "Navigation",
+  "language": "Sprache",
+  "menu": "Menü",
+  "back": "Nach oben",
+  "university": "Universität Neuenburg",
+  "institute": "Institut für Informatik",
+  "funder": "Schweizerischer Nationalfonds",
+  "grant": "SNF-Beitrag",
+  "projectFunding": "Projektförderung",
+  "programme": "Forschungsprogramm",
+  "overview": {
+    "about": "Über das Projekt",
+    "objectives": "Forschungsziele",
+    "work": "Arbeitspakete ansehen",
+    "selected": "Ausgewählte Publikationen",
+    "team": "Forschungsteam",
+    "motivation": "Die weite Verbreitung von Cloud- und Edge-Computing hat grundlegend verändert, wie Organisationen sensible Daten speichern und verarbeiten. Berechnungen, die früher in vertrauenswürdigen Umgebungen stattfanden, werden zunehmend auf die Infrastruktur externer Anbieter verlagert. Das wirft wichtige Fragen zur Sicherheit und zum Datenschutz auf. Kryptografische Verfahren wie die homomorphe Verschlüsselung ermöglichen Berechnungen auf verschlüsselten Daten, doch der hohe Rechenaufwand erschwert oft den praktischen Einsatz.",
+    "approach": "Das Projekt Practical Privacy-Preserving Processing (P4) entwickelt effiziente Verfahren zur Verarbeitung sensibler Daten auf Infrastrukturen, deren Vertrauenswürdigkeit nicht vorausgesetzt werden kann. P4 kombiniert neue Hardwaretechnologien mit kryptografischen Verfahren und untersucht die Zielkonflikte zwischen Sicherheit und Leistung auf dem gesamten Weg von den Endgeräten bis zu den Cloud-Rechenzentren."
+  },
+  "heroCopy": "P4 untersucht die Verarbeitung sensibler Daten auf Geräten und in Cloud-Systemen. Das Projekt verbindet vertrauenswürdige Hardware und Kryptografie und berücksichtigt sowohl Datenschutzgarantien als auch Rechenkosten.",
+  "explore": "Das Projekt entdecken",
+  "seeResults": "Publikationen ansehen",
+  "figure": "Abb.",
+  "figTitle": "Aufbau eines vertrauenswürdigen Prozessors",
+  "figType": "Explosionsansicht",
+  "host": "Hochschule",
+  "period": "Projektlaufzeit",
+  "funding": "Bewilligter Beitrag",
+  "pillarsKicker": "Forschungsprogramm",
+  "diagram": {
+    "title": "Synergien in der Forschung",
+    "names": [
+      "Vertrauliches Rechnen",
+      "Speicherzentriertes Rechnen",
+      "Hybrides Rechnen"
+    ],
+    "edges": [
+      "Die Sicherheitsgarantien einer vertrauenswürdigen Ausführungsumgebung bestimmen, welche Daten sich in Speichernähe verarbeiten lassen und welche ausserhalb des geschützten Bereichs verschlüsselt bleiben müssen.",
+      "Wenn die Speicherbandbreite kryptografische Operationen begrenzt, können parallele Berechnungen in Speichernähe die Laufzeit verkürzen. Ein Beispiel ist die Polynomarithmetik bei der homomorphen Verschlüsselung.",
+      "Hybride Protokolle können die zwischen den Beteiligten ausgetauschten Daten kryptografisch schützen und Operationen mit Klartextzugriff in einer vertrauenswürdigen Ausführungsumgebung isolieren."
+    ]
+  },
+  "packages": [
+    {
+      "short": "Vertrauliches Rechnen",
+      "name": "Vertrauliches Rechnen",
+      "goal": "Wir untersuchen, wie vertrauenswürdige Ausführungsumgebungen sensible Daten während der Verarbeitung schützen können, selbst wenn das Betriebssystem nicht vertrauenswürdig ist.",
+      "desc": "Vertrauen zwischen Geräten am Netzwerkrand und Cloud-Servern mit unterschiedlicher Hardware herstellen.",
+      "detail": "Bei der Verarbeitung auf nicht vertrauenswürdigen Infrastrukturen können sensible Daten durch privilegierte Systemsoftware wie Betriebssysteme und Hypervisoren gefährdet sein. Vertrauliches Rechnen begegnet diesem Risiko mit vertrauenswürdigen Ausführungsumgebungen (TEEs), in denen die Hardware Code und Daten während der Ausführung isoliert. WP1 untersucht, wie sich sensible Daten mithilfe dieser Umgebungen auf heterogenen Plattformen vom Endgerät bis zum Cloud-Server schützen lassen.",
+      "topics": "Sicherer Systemstart · Fernattestierung · Geschützte Kanäle",
+      "question": "Wie lässt sich prüfen, welcher Code auf einem entfernten Gerät läuft?"
+    },
+    {
+      "short": "Speicherzentriertes Rechnen",
+      "name": "Speicherzentriertes datenschutzwahrendes Rechnen",
+      "goal": "Wir untersuchen, wie Berechnungen im Speicher oder in dessen Nähe die Auswirkungen begrenzter Speicherbandbreite auf datenintensive Datenschutzprotokolle mindern können.",
+      "desc": "Engpässe bei der Speicherbandbreite durch Berechnungen im Speicher mindern.",
+      "detail": "Viele datenschutzwahrende Verfahren wie sichere Mehrparteienberechnung (MPC) und homomorphe Verschlüsselung (HE) sind datenintensiv und erfordern häufige Zugriffe auf grosse Datenmengen. Bei herkömmlichen Architekturen führt die begrenzte Bandbreite zwischen CPU und Hauptspeicher zu einem Leistungsengpass, der als Memory Wall bekannt ist. WP2 untersucht, wie speicherzentriertes Rechnen diesen Engpass mindern und datenschutzwahrende Berechnungen beschleunigen kann.",
+      "topics": "IM-PIR · PIM-CACHE · OpenFHE · HElib",
+      "question": "Wann ist es schneller, Daten direkt an ihrem Speicherort zu verarbeiten?"
+    },
+    {
+      "short": "Hybrides Rechnen",
+      "name": "Hybride Verfahren für vertrauliche Berechnungen",
+      "goal": "Wir untersuchen, wie sich Kryptografie und vertrauenswürdige Ausführung kombinieren lassen, um Sicherheitsanforderungen zu erfüllen und den zusätzlichen Rechenaufwand zu begrenzen.",
+      "desc": "Geschützte Operationen zu einem Ablauf verbinden, der die Vertraulichkeitsanforderungen der Anwendung erfüllt.",
+      "detail": "Datenschutzwahrende Verfahren unterscheiden sich in ihren Sicherheitsgarantien, ihrem zusätzlichen Rechenaufwand und ihren Hardwareanforderungen. Kryptografische Verfahren wie die vollständig homomorphe Verschlüsselung (FHE) ermöglichen Berechnungen auf verschlüsselten Daten, während vertrauenswürdige Ausführungsumgebungen (TEEs) Daten während der Ausführung mithilfe der Hardware schützen. WP3 untersucht, wie sich diese einander ergänzenden Ansätze kombinieren lassen, um effiziente datenschutzwahrende Berechnungen unter unterschiedlichen Sicherheits- und Leistungsanforderungen zu ermöglichen.",
+      "topics": "Sichere Aggregation · Hybride Berechnungen · Entwurf von Verarbeitungsabläufen",
+      "question": "Wie lässt sich für jeden Rechenschritt der passende Schutz wählen?"
+    }
+  ],
+  "detailLink": "Zum Arbeitspaket",
+  "latest": "Ausgewählte Publikation",
+  "allResults": "Alle Publikationen",
+  "reading": "Artikel lesen",
+  "projectTitle": "Das P4-Projekt",
+  "projectQuestion": "Wie können Organisationen sensible Daten auf fremder Infrastruktur verarbeiten?",
+  "relatedPapers": "Zugehörige Publikationen",
+  "projectLead": "P4 untersucht, wie sich vertrauenswürdige Ausführungsumgebungen und kryptografische Verfahren kombinieren lassen, um sensible Daten bei der Verarbeitung auf nicht vertrauenswürdigen Infrastrukturen zu schützen. Ziel ist es, praxistaugliche Datenschutzlösungen zu entwickeln, die Sicherheit und Recheneffizienz miteinander verbinden.",
+  "problem": "Die Forschungsfrage",
+  "problemTitle": "Forschungsziele",
+  "problemText": "Ziel ist ein integriertes System für datenschutzwahrende Verarbeitung auf Edge- und Cloud-Ressourcen. Der Entwurf berücksichtigt vertrauenswürdige Komponenten, den Ausführungsort der Operationen und die Datenübertragungen zwischen den Ressourcen.",
+  "problemText2": "Die Evaluation betrachtet den vollständigen Ablauf: Schutz von Eingaben und Ausgaben, Annahmen über Komponenten, Ausführungs- und Kommunikationskosten.",
+  "question": "Forschungsfrage",
+  "focus": "Themen",
+  "roadmap": "Geplante Meilensteine",
+  "roadmapIntro": "Der ursprüngliche Forschungsplan sieht vier Meilensteine in 48 Monaten vor.",
+  "month": "Monat",
+  "milestones": [
+    [
+      "Architektur",
+      "Eine gemeinsame Architektur entwerfen und Prototypen der Kernkomponenten entwickeln."
+    ],
+    [
+      "Erster integrierter Prototyp",
+      "Erste vertrauenswürdige Ausführungsumgebungen, Operatoren und geschützte Kommunikationskanäle miteinander verbinden."
+    ],
+    [
+      "Durchgängige Integration",
+      "Laufzeitumgebungen, Operatoren und Algorithmen integrieren und einen Anwendungsfall für den Machbarkeitsnachweis entwerfen."
+    ],
+    [
+      "Einsatz und Evaluation",
+      "Den integrierten Prototyp einsetzen und einen verteilten Verarbeitungsablauf mit realen Daten evaluieren."
+    ]
+  ],
+  "resultsTitle": "Publikationen",
+  "resultsLead": "Publikationen, Kurzfassungen und verfügbarer Code des P4-Projekts.",
+  "openText": "Freier Volltext",
+  "publisher": "Verlag",
+  "publicationsLabel": "Publikationen",
+  "allYears": "Alle Jahre",
+  "filter": "Nach Jahr filtern",
+  "summaryLabel": "Kurzfassung",
+  "paperLabel": "Artikel",
+  "codeLabel": "Code",
+  "paperSummaries": {
+    "aggregation": [
+      {
+        "label": "Motivation",
+        "text": "Mit sicherer Aggregation können mehrere Beteiligte ein gemeinsames Ergebnis berechnen, ohne ihre individuellen Eingaben offenzulegen. Rein kryptografische Verfahren können jedoch besonders bei großen Datenmengen einen hohen Rechenaufwand verursachen. Vertrauenswürdige Ausführungsumgebungen (Trusted Execution Environments, TEEs) bieten eine effizientere Alternative. Ihr Einsatz hängt jedoch davon ab, ob die geeignete Hardware verfügbar ist und die Beteiligten ihr vertrauen. Daher sind hybride Ansätze gefragt, die unterschiedlichen Sicherheitsanforderungen und Rechenumgebungen gerecht werden."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir schlagen mehrere Architekturen für die sichere Aggregation vor, die kryptografische Verfahren mit TEEs kombinieren, und bewerten sie. Unser Ansatz berücksichtigt, dass die Beteiligten über unterschiedliche Hardware verfügen und unterschiedliche Vertrauensanforderungen haben. Wir untersuchen, wie sich diese Technologien zum Schutz individueller Eingaben und vertraulicher Abfragen kombinieren lassen, und analysieren die Zielkonflikte zwischen Sicherheit und Leistung."
+      }
+    ],
+    "dsl": [
+      {
+        "label": "Motivation",
+        "text": "Vollständig homomorphe Verschlüsselung (FHE) und vertrauenswürdige Ausführungsumgebungen (Trusted Execution Environments, TEEs) schützen sensible Daten während der Verarbeitung auf unterschiedliche Weise. Jede Technologie bringt eigene Anforderungen und Einschränkungen bei der Programmierung mit sich. Ein Wechsel erfordert häufig, dass Entwicklerinnen und Entwickler ihre Algorithmen anpassen oder neu schreiben. Das erschwert die Entwicklung von Anwendungen für verschiedene sichere Rechenumgebungen."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir schlagen eine domänenspezifische Sprache (DSL) vor, mit der sich eine Berechnung einmal programmieren und je nach verfügbarer Technologie mit FHE oder in einer TEE ausführen lässt. Eine gemeinsame Programmierschnittstelle verbirgt die Unterschiede zwischen beiden Technologien. So können sich Entwicklerinnen und Entwickler auf die Berechnung konzentrieren, ohne separate Implementierungen pflegen zu müssen."
+      }
+    ],
+    "blindex": [
+      {
+        "label": "Motivation",
+        "text": "Verschlüsselung schützt sensible Werte vor dem Zugriff des Datenbankservers, erschwert aber auch einfache Suchanfragen. Um alle Datensätze mit einem bestimmten Wert zu finden, muss eine vertrauenswürdige Vermittlungsstelle unter Umständen jede Zeile abrufen und entschlüsseln. Mit der Größe der Datenbank steigt auch der Aufwand."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir stellen BlindexTEE vor, einen Datenbankproxy, der in einer vertrauenswürdigen Ausführungsumgebung (Trusted Execution Environment, TEE) läuft. Für jeden durchsuchbaren Wert erzeugt der Proxy einen kurzen Code, den sogenannten Blindindex. Anhand dieser Codes findet der Datenbankserver mögliche Treffer, ohne die ursprünglichen Werte zu kennen. Da verschiedene Werte denselben Code haben können, entschlüsselt der Proxy die ausgewählten Zeilen in der TEE und gibt nur exakte Treffer zurück."
+      }
+    ],
+    "pim": [
+      {
+        "label": "Motivation",
+        "text": "Homomorphe Verschlüsselung (HE) ermöglicht Berechnungen auf verschlüsselten Daten, ohne diese zuvor zu entschlüsseln. Der hohe Rechenaufwand und Speicherbedarf erschweren jedoch den praktischen Einsatz. Viele Forschungsarbeiten untersuchen, wie Hardwarebeschleuniger den Rechenaufwand verringern können. Die Kosten der Datenübertragung zwischen Speicher und Prozessor haben bisher weniger Aufmerksamkeit erhalten."
+      },
+      {
+        "label": "Vorgeschlagener Ansatz",
+        "text": "Wir untersuchen, ob Processing-in-Memory (PIM) die homomorphe Verschlüsselung beschleunigen kann, indem Berechnungen näher am Speicherort der Daten stattfinden. Auf UPMEM-Hardware bewerten wir die grundlegenden Polynomoperationen der HE. Außerdem integrieren wir PIM in zwei verbreitete Bibliotheken für homomorphe Verschlüsselung, OpenFHE und HElib. Unsere Messungen zeigen, dass die Datenübertragung zwischen dem Host und den Recheneinheiten die Gesamtleistung erheblich einschränkt."
+      }
+    ],
+    "forum": [
+      {
+        "label": "Motivation",
+        "text": "Homomorphe Verschlüsselung (HE) und sichere Mehrparteienberechnung (SMPC) ermöglichen die vertrauliche Verarbeitung sensibler Daten. Die zugrunde liegenden kryptografischen Verfahren erfordern jedoch aufwendige Berechnungen und viele Datentransfers. Bestehende Hardwarebeschleuniger reduzieren vor allem den Rechenaufwand. Die Datenübertragung zwischen Prozessoren und Speicher bleibt ein wesentlicher Engpass."
+      },
+      {
+        "label": "Lösungsansatz",
+        "text": "Wir schlagen ein Framework vor, das Processing-in-Memory (PIM) nutzt, um vertrauliche Berechnungen zu beschleunigen. Es verbindet bestehende Protokolle für sichere Berechnungen mit speicherintegrierten Prozessoren. So können kryptografische Operationen parallel in der Nähe der gespeicherten Daten ablaufen. Das Framework sieht zudem eine Datenkompression vor, um den Übertragungsaufwand zwischen dem Host und den Recheneinheiten im Speicher zu verringern."
+      }
+    ]
+  },
+  "teamTitle": "Das P4-Team",
+  "teamLead": "Forschende des Instituts für Informatik (IIUN) der Universität Neuenburg unter der Leitung von Prof.\u00a0Pascal\u00a0Felber.",
+  "teamDepartment": "Instituts für Informatik (IIUN)",
+  "leadership": "Projektleitung",
+  "doctoral": "Doktoranden",
+  "pi": "Projektleiter",
+  "advisor": "Wissenschaftlicher Berater",
+  "student": "Doktorand",
+  "since": "seit",
+  "uniProfile": "Universitätsprofil",
+  "website": "Website",
+  "grantProfile": "SNF-Profil",
+  "faculty": "Naturwissenschaftliche Fakultät",
+  "contactTitle": "Kontakt",
+  "contactLead": "Bei Fragen zu P4, zur Forschung oder zu einer möglichen Zusammenarbeit wenden Sie sich an das wissenschaftliche Team in Neuenburg.",
+  "newTab": "(öffnet in einem neuen Tab)",
+  "writeEmail": "E-Mail schreiben",
+  "mapLink": "Auf der Karte anzeigen",
+  "country": "Schweiz",
+  "email": "E-Mail",
+  "address": "Institutsadresse",
+  "visit": "Website des Instituts",
+  "record": "Offizieller Fördereintrag",
+  "aboutGrant": "Angaben zur Förderung",
+  "grantDates": "1. Februar 2024 – 31. Januar 2028",
+  "foot": "Forschung zum Schutz sensibler Daten während der Verarbeitung.",
+  "homeAria": "P4-Startseite",
+  "place": "Neuenburg, Schweiz",
+  "explorer": "Orte der Verarbeitung",
+  "explorerTitle": "Berechnungen auf unterschiedlicher Hardware",
+  "explorerLead": "Wir vergleichen Berechnungen auf der CPU und im Speicher bei begrenzter Speicherbandbreite.",
+  "locations": [
+    [
+      "Prozessor",
+      "In einer vertrauenswürdigen Umgebung",
+      "Ein Gerät am Netzwerkrand kann einen sensiblen Messwert in einem durch Hardware isolierten Bereich prüfen. Eine entfernte Prüfstelle benötigt einen Nachweis darüber, welcher Code dort ausgeführt wird."
+    ],
+    [
+      "Speicher",
+      "Direkt bei den Daten",
+      "Jede Recheneinheit verarbeitet ihre lokale Partition parallel zu den anderen."
+    ]
+  ],
+  "openGrant": "Zum Fördereintrag",
+  "typeLabel": "Arbeitspaket",
+  "timeline": {
+    "title": "Projektzeitplan",
+    "years": {
+      "2024": "Systemarchitektur und erste Prototypen",
+      "2025": "Erster integrierter Prototyp",
+      "2026": "Ende-zu-Ende-Integration und Auswahl des Anwendungsfalls",
+      "2027": "Einsatz und Evaluation mit realen Daten",
+      "2028": "Ende der SNF-Förderung am 31. Januar"
+    }
+  },
+  "workPlan": "Forschungsplan",
+  "details": "Details",
+  "institutionsKicker": "Institution und Förderung",
+  "institutionsTitle": "Forschung an der Universität Neuenburg",
+  "institutionsLead": "P4 ist in Neuenburg in der Schweiz angesiedelt und wird vom Schweizerischen Nationalfonds unterstützt.",
+  "hostDescription": "P4 ist am Institut für Informatik der Naturwissenschaftlichen Fakultät angesiedelt. Die Forschung verbindet verteilte Systeme, vertrauenswürdige Ausführung und Datenverarbeitung auf Edge-Geräten und auf Cloud-Servern.",
+  "fundingDescription": "Der Schweizerische Nationalfonds finanziert P4 im Rahmen des bewilligten Projekts 215216. Die Förderung unterstützt die Forschung zur praktischen datenschutzwahrenden Verarbeitung in verteilten Systemen.",
+  "leadershipTitle": "Projektleitung und Doktoratsforschung",
+  "leadershipLead": "Pascal Felber leitet P4 als Projektleiter, Valerio Schiavoni begleitet das Projekt als wissenschaftlicher Berater. Romain de Laage, Mpoki Mwaisela und Louis Vialar führen die Doktoratsforschung in den drei Arbeitspaketen durch. Peterson Yuhala wirkte bis Dezember 2025 als Postdoktorand mit.",
+  "viewTeam": "Zum Team",
+  "approachTitle": "Von vertrauenswürdiger Ausführung zu verteilten Abläufen",
+  "approachLead": "P4 verbindet Systemforschung mit dem Entwurf von Algorithmen. Die drei Arbeitspakete untersuchen Laufzeitumgebung, Verarbeitungsoperatoren und Algorithmen gemeinsam, um die Datenschutzannahmen über einen vollständigen Verarbeitungsablauf hinweg zu prüfen.",
+  "runtimeMethods": "Fortress isoliert die Treiberkomponenten, die auf Peripheriedaten zugreifen. BlindexTEE ermittelt mit Blindindizes mögliche Treffer in einer verschlüsselten Datenbank und prüft die exakte Übereinstimmung in einer TEE. Die Fernattestierung ermöglicht es, die Identität der in einer TEE ausgeführten Software zu prüfen. WP1 untersucht die Ausweitung dieser Prüfung auf heterogene Endgeräte und Cloud-Server.",
+  "operatorMethods": "IM-PIR nutzt diesen Ansatz für vertrauliche Informationsabfragen und verteilt die Datenbanksuche auf mehrere Recheneinheiten im Speicher. PIM-CACHE vermeidet erneute Kopien bereits vorhandener Daten und komprimiert die übrigen Daten. In unseren Experimenten mit OpenFHE und HElib auf UPMEM-Hardware konnte das Kopieren der Eingaben und Ergebnisse zwischen Host und Recheneinheiten mehr Zeit beanspruchen, als die parallele Berechnung einsparte.",
+  "algorithmMethods": "HyPPoComp bietet eine domänenspezifische Sprache und eine Laufzeitumgebung, um dieselbe Berechnung in einer vertrauenswürdigen Ausführungsumgebung oder mittels vollständig homomorpher Verschlüsselung auf verschlüsselten Daten auszuführen. Die Studie zur sicheren Aggregation vergleicht Architekturen, die Kryptografie und vertrauenswürdige Ausführung kombinieren, um einzelne Eingaben und vertrauliche Anfragen bei unterschiedlichen Hardwarevoraussetzungen und Vertrauensanforderungen zu schützen.",
+  "evaluationTitle": "Sicherheit und Ausführungskosten untersuchen",
+  "evaluationText": "Das Team plante, einen vollständigen Ablauf mit realen Daten zu testen, die Gesamtlaufzeit zu messen und Sicherheit und Leistung bei wachsender Systemgrösse zu untersuchen.",
+  "expectedOutputsTitle": "Geplante Forschungsergebnisse",
+  "expectedOutputsText": "Ziel war es, vertrauenswürdige Ausführung, Datenverarbeitung und kryptografische Algorithmen in einem Prototyp zu verbinden und die Software als Open Source zu veröffentlichen.",
+  "formerResearcher": "Ehemaliger Postdoktorand",
+  "formerPostdoc": "Postdoktorand · bis Dezember 2025",
+  "formerMembers": "Ehemalige Mitglieder",
+  "artifactsTitle": "Forschungsartefakte",
+  "artifactLead": "Software und begleitende Ressourcen zur P4-Forschung.",
+  "artifactCode": "Code (GitLab, Anmeldung erforderlich)",
+  "fortressArtifact": "Fortress schützt Daten von IoT-Peripheriegeräten mit Arm TrustZone und OP-TEE. Hier sind die Arbeit und das zugehörige Repository verlinkt.",
+  "closeFigure": "Abbildung schliessen",
+  "figureFullSize": "Abbildung in voller Größe öffnen",
+  "originalDiagram": "Originales Architekturdiagramm",
+  "figureSources": "Abbildungsquellen und Lizenzen",
+  "languageName": "Deutsch",
+  "department": "Institut für Informatik (IIUN)",
+  "publicationLabel": "Publikation"
+}

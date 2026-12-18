@@ -1,0 +1,826 @@
+{
+  "en": {
+    "ui": {
+      "overview": "The question",
+      "approach": "How it works",
+      "evaluation": "What the researchers tested",
+      "insights": "Results",
+      "limits": "Limitations",
+      "figure": "Evaluation",
+      "original": "View the original figure in the paper",
+      "read": "Read the complete paper",
+      "artifact": "Research artifact",
+      "back": "Back to publications",
+      "credit": "Original figure reproduced under CC BY 4.0",
+      "method": "Experimental setup",
+      "topics": "Enquiry topics",
+      "contextHead": "Approach"
+    },
+    "aggregation": {
+      "title": "A joint answer without exposing individual inputs",
+      "lead": "How can several data providers calculate a shared result while keeping their own contributions private?",
+      "context": "The paper compares six ways to combine trusted execution environments (TEEs), threshold homomorphic encryption and oblivious transfer. Each design makes different assumptions about which participants can rely on trusted hardware.",
+      "steps": [
+        "Private inputs",
+        "Protected aggregation",
+        "Joint result"
+      ],
+      "method": "The authors measured a median of ten runs, using separate processes on one server. The setup includes 8 CPU cores, 128 GB of memory, Intel SGX and Occlum; a typical comparison uses 10,000 values per provider.",
+      "findings": [
+        "For non-confidential queries, using a trusted execution environment at the aggregator instead of fully homomorphic encryption reduced communication time by a factor of about 41.46.",
+        "Computation alone was up to 785× faster in this comparison. The two measurements cover different costs, and the faster design requires trust in the aggregator’s hardware."
+      ],
+      "limits": "The evaluation models semi-honest participants; SGX side channels are excluded. The processes ran on one machine, so the results are not a wide-area deployment benchmark.",
+      "figure": "Figure 8 compares total execution time across secure aggregation designs as the number of participants increases. Each participant holds 10,000 values.",
+      "highlight": {
+        "value": "Up to 785×",
+        "label": "faster aggregation computation with a trusted execution environment instead of FHE for non-confidential queries"
+      }
+    },
+    "blindex": {
+      "title": "Useful queries over encrypted records",
+      "lead": "Can a database filter sensitive records without receiving the encryption keys?",
+      "context": "BlindexTEE combines an ordinary MySQL server with a Rust proxy inside an AMD SEV-SNP confidential virtual machine. The server uses blind indices to select candidates; only the trusted proxy decrypts and checks their actual values.",
+      "steps": [
+        "Encrypted records + blind indices",
+        "Database selects candidates",
+        "Trusted proxy verifies"
+      ],
+      "method": "The authors tested a patient-management workload on two AMD EPYC servers, comparing plaintext and encrypted variants. Names and social security numbers are encrypted; query type and baseline change the apparent overhead.",
+      "findings": [
+        "For a single-record lookup by ID, BlindexTEE increased average query time by 3% compared with a plaintext query through the same proxy.",
+        "Compared with direct access to the unprotected database, the same lookup took 237% longer. This comparison also includes the cost of routing the query through the proxy."
+      ],
+      "limits": "The client and proxy are trusted. Rollback, denial of service and side channels are outside the threat model; operations on encrypted columns impose practical constraints on queries.",
+      "figure": "The authors’ Figure 3 compares how indexed and non-indexed selection behave as the database grows.",
+      "highlight": {
+        "value": "Stable lookup times",
+        "label": "Indexed single-record queries by ID or social security number maintained nearly constant response times as the test database grew."
+      }
+    },
+    "pim": {
+      "title": "When computation moves closer to memory",
+      "lead": "Can processing-in-memory (PIM) accelerate the polynomial operations used in homomorphic encryption?",
+      "context": "The experience report studies a UPMEM system with processors in memory and explores how its operations fit with OpenFHE and HElib. It distinguishes the kernel itself from the time needed to move data between host and memory.",
+      "steps": [
+        "Host prepares data",
+        "DPUs compute in parallel",
+        "Results return to host"
+      ],
+      "method": "The machine has 2,048 data processing units and 128 GB of memory. Measurements report the median of 100 trials after 20 warm-up runs, using 16 CPU threads and 16 DPU tasklets.",
+      "findings": [
+        "For large polynomials, in-memory addition ran up to 5× faster than CPU addition when only computation was timed. For smaller polynomials, the CPU was up to 7× faster.",
+        "Copying inputs and results between the CPU and memory processors can erase the speedup. The benefit depends on how much computation reuses the data in memory."
+      ],
+      "limits": "The numbers depend on the operation, data size, implementation and UPMEM hardware. Kernel-only speedups are not equivalent to end-to-end application speedups.",
+      "figure": "The original Figure 3 compares CPU and DPU polynomial operations at different input sizes. Transfer costs are essential to interpreting the full result.",
+      "highlight": {
+        "value": "Up to 5×",
+        "label": "speedup over the CPU for large polynomial additions, excluding copies"
+      }
+    },
+    "dsl": {
+      "title": "One program, two secure execution paths",
+      "lead": "Can a single small language express a computation for both encrypted computation and trusted hardware?",
+      "context": "The prototype translates a shared program into an abstract syntax tree and interprets it through either a fully homomorphic encryption (FHE) backend or a TEE backend. The aim is to let researchers explore a different security and performance trade-off without rewriting the whole program.",
+      "steps": [
+        "Shared program and syntax tree",
+        "FHE or TEE interpreter",
+        "Result"
+      ],
+      "method": "The proof of concept computes covariance. Results are averaged over five runs on a 16-core Intel Xeon Gold 6326 with Occlum SGX and a configured 64 GB enclave page cache.",
+      "findings": [
+        "The same covariance program ran on both the trusted execution and fully homomorphic encryption backends without changes to the algorithm.",
+        "Execution in a trusted environment took about as long as the unprotected baseline. Fully homomorphic encryption required substantially more time for this workload."
+      ],
+      "limits": "This is an early proof of concept with one demonstrated application. Wider language coverage, more workloads and other security models remain open research questions.",
+      "figure": "The paper’s architecture figure shows the common syntax tree and execution backends; its evaluation presents the measured covariance workload.",
+      "highlight": {
+        "value": "One program",
+        "label": "The same covariance algorithm ran unchanged with TEEs and FHE."
+      }
+    },
+    "forum": {
+      "title": "A layered approach to memory-centric privacy",
+      "lead": "What would a privacy-preserving system look like if data movement were treated as a first-class cost?",
+      "context": "This PhD Forum paper proposes four layers: applications, cryptographic protocols, data orchestration and computation near memory. The proposal explores ways to reduce transfers before encrypted workloads reach processing units.",
+      "steps": [
+        "Application and secure protocol",
+        "Data orchestration",
+        "Memory-side computation"
+      ],
+      "method": "A preliminary vector-addition experiment measures transfers between the host and DPUs. The paper also discusses compression and deduplication as potential ways to reduce movement.",
+      "findings": [
+        "In the vector addition benchmark, copying inputs to memory processors accounted for up to 51% of runtime. Copying results back accounted for up to 45% in a separate measurement.",
+        "A preliminary compression test achieved a ratio of about 1.34× on an integer array. The study did not establish an equivalent speedup for a complete privacy-preserving protocol."
+      ],
+      "limits": "The transfer data comes from a simple vector-addition benchmark on a particular platform. The proposed software architecture and optimisations are preliminary.",
+      "figure": "The original Figure 2 shows the breakdown of transfer overhead in the vector-addition experiment.",
+      "highlight": {
+        "value": "≈1.34×",
+        "label": "peak compression ratio for an integer array in the preliminary byte-oriented compression test"
+      }
+    },
+    "fortress": {
+      "title": "Protecting IoT data before it reaches the operating system",
+      "lead": "How can a microphone keep recordings private even when the operating system is compromised?",
+      "context": "Fortress places peripheral memory and the sensitive part of its driver inside Arm TrustZone. An OP-TEE application receives the protected data and encrypts or filters it before releasing it. Boot firmware and OP-TEE remain trusted.",
+      "steps": [
+        "Peripheral memory isolated by TrustZone",
+        "Trusted driver passes data to an OP-TEE application",
+        "Only protected output leaves the secure world"
+      ],
+      "method": "I²S audio prototype on NVIDIA Jetson AGX Xavier, with OP-TEE and Jetson Linux. The authors generally average 100 runs, comparing MMIO, buffer transfers, AES modes and driver partitioning.",
+      "findings": [
+        "Partitioning the audio driver reduced the amount of driver code inside the trusted environment by 33.18% compared with placing the entire driver there.",
+        "Copying buffers from the secure driver to a trusted application took about 113× as long as a Linux kernel-to-user copy without cache flushing and about 10,000× as long with flushing. These ratios apply only to buffer copies."
+      ],
+      "limits": "The prototype uses one audio peripheral. Manual driver partitioning is difficult for larger drivers. Hardware, boot firmware and OP-TEE are trusted; physical tampering, side channels and denial of service are excluded.",
+      "figure": "Original Figure 8 separates buffer-copy costs with and without cache flushing. Read the logarithmic axes and the comparison paths together. Table 1 reports that 66.82% of the driver remains trusted.",
+      "highlight": {
+        "value": "33.18% less",
+        "label": "audio driver code in the trusted environment after partitioning"
+      }
+    },
+    "impir": {
+      "title": "Private lookups with computation inside memory",
+      "lead": "Can a server answer a private query faster by processing the database where it is stored?",
+      "context": "IM-PIR splits work between CPU and UPMEM DPUs. The CPU evaluates distributed point functions; DPUs run the memory-bound XOR operations. The client combines replies from non-colluding servers to recover its chosen record.",
+      "steps": [
+        "Client sends a different query share to each server",
+        "CPU evaluates the DPF; DPUs process database records",
+        "Client combines server replies"
+      ],
+      "method": "Normally 2,048 DPUs with 16 tasklets each; averages of ten runs. Records are 32 bytes. A separate CPU-only server provides the baseline. Database loading and client-server network latency are excluded.",
+      "findings": [
+        "With batches of 32 queries, IM-PIR achieved 1.7× the server throughput of CPU-based PIR at 0.5 GB and more than 3.7× at 8 GB.",
+        "Throughput fell for both systems as the database grew. IM-PIR’s relative advantage increased because it processed database records in parallel within memory."
+      ],
+      "limits": "Privacy assumes non-colluding servers. Results measure server-side work with a database preloaded in MRAM, not complete networked query latency. Hardware and clustering choices affect the comparison.",
+      "figure": "Original Figure 9 compares throughput and latency as database size and query batch change. The plots use logarithmic scales; initial database loading and the client-server network are outside these measurements.",
+      "highlight": {
+        "value": ">3.7×",
+        "label": "the server throughput of CPU-based PIR for an 8 GB database with batches of 32 queries"
+      }
+    },
+    "pim-cache": {
+      "title": "Copying less data into processing-in-memory",
+      "lead": "Why transfer a block again when an identical copy is already present in DPU memory?",
+      "context": "PIM-CACHE fingerprints blocks on the host and tracks reusable copies in each DPU. Repeated blocks become offsets instead of full transfers. Variable-byte compression targets suitable integer data.",
+      "steps": [
+        "Fingerprint incoming blocks on the host",
+        "Send new blocks and references to reusable blocks",
+        "DPUs read the referenced data and compute"
+      ],
+      "method": "A server with 512 installed DPUs; several experiments, including end-to-end vector addition, use 256. Synthetic and genome workloads are evaluated with serial transfers; results normally use medians of 50 runs.",
+      "findings": [
+        "For vector addition, PIM-CACHE achieved up to 9.5× the end-to-end speed of conventional PIM copying by reusing data already in memory.",
+        "At maximum redundancy, the multithreaded CPU was still about 1.16× faster than PIM-CACHE. The larger gain applies to the comparison between the two PIM implementations."
+      ],
+      "limits": "Benefits depend on repeated or compressible data. Experiments use the serial transfer API. The current design targets host-to-DPU transfers; an adaptive fallback for low redundancy and reverse transfers remain future work.",
+      "figure": "Original Figure 9 includes data preparation, transfer and computation. It compares single-thread and 32-thread CPU execution with PIM using naive and content-aware copying, under different redundancy levels.",
+      "highlight": {
+        "value": "Up to 9.5×",
+        "label": "end-to-end speedup for vector addition over conventional PIM copying"
+      }
+    },
+    "hyppocomp": {
+      "findings": [
+        "GPU acceleration made fully homomorphic matrix multiplication up to 4.37× faster and DNA sequence scoring up to 6.29× faster than CPU-only homomorphic encryption.",
+        "The trusted execution backend performed similarly to the unprotected baseline in the tested workloads. The GPU gains compare only the two encrypted implementations."
+      ],
+      "highlight": {
+        "value": "Up to 7.14×",
+        "label": "GPU speedup over CPU-only FHE for an encrypted integer conditional"
+      }
+    },
+    "vessel": {
+      "findings": [
+        "In the single-server configuration, Vessel delivered 334 versus 1,061 requests per second for MySQL on TPC-C, a 69% reduction in throughput. On TPC-H, throughput was 72% lower.",
+        "The cost varied by query. Selective blind indexes could narrow the search, while full scans required Vessel to retrieve and decrypt rows from MySQL."
+      ],
+      "highlight": {
+        "value": "Transparent encryption",
+        "label": "Vessel supports SQL joins and aggregates over encrypted databases without changes to the SQL client or database server."
+      }
+    }
+  },
+  "it": {
+    "ui": {
+      "overview": "La domanda",
+      "approach": "Come funziona",
+      "evaluation": "Cosa hanno verificato i ricercatori",
+      "insights": "Risultati",
+      "limits": "Limiti",
+      "figure": "Valutazione",
+      "original": "Apri la figura originale nel paper",
+      "read": "Leggi il paper completo",
+      "artifact": "Artefatto di ricerca",
+      "back": "Torna alle pubblicazioni",
+      "credit": "Figura originale riprodotta con licenza CC BY 4.0",
+      "method": "Configurazione sperimentale",
+      "topics": "Tipologie di richiesta",
+      "contextHead": "Approccio"
+    },
+    "aggregation": {
+      "title": "Un risultato comune senza rivelare i dati individuali",
+      "lead": "Come possono più soggetti calcolare un risultato condiviso mantenendo riservati i propri contributi?",
+      "context": "Il lavoro confronta sei architetture che combinano ambienti di esecuzione fidati (TEE), cifratura omomorfica a soglia e oblivious transfer. Le soluzioni assumono livelli diversi di fiducia nell’hardware dei partecipanti.",
+      "steps": [
+        "Dati riservati",
+        "Aggregazione protetta",
+        "Risultato comune"
+      ],
+      "method": "Gli autori riportano la mediana di dieci esecuzioni, con processi separati sullo stesso server. La configurazione comprende 8 core, 128 GB di memoria, Intel SGX e Occlum; un confronto tipico usa 10.000 valori per soggetto.",
+      "findings": [
+        "Per le interrogazioni non riservate, sostituire la cifratura completamente omomorfa con un ambiente fidato presso l’aggregatore ha ridotto il tempo di comunicazione di un fattore di circa 41,46.",
+        "Il solo calcolo è risultato fino a 785 volte più veloce. Le due misure riguardano costi distinti e la soluzione più veloce richiede fiducia nell’hardware dell’aggregatore."
+      ],
+      "limits": "La valutazione assume partecipanti semi-onesti ed esclude i canali laterali di SGX. I processi girano su una sola macchina: non è una misura di rete geografica.",
+      "figure": "La figura 8 confronta il tempo totale delle varianti di aggregazione sicura al crescere dei partecipanti, con 10 000 valori per partecipante.",
+      "highlight": {
+        "value": "Fino a 785×",
+        "label": "di accelerazione del calcolo di aggregazione in ambiente fidato rispetto a FHE per interrogazioni non riservate"
+      }
+    },
+    "blindex": {
+      "title": "Interrogare dati cifrati senza consegnare le chiavi",
+      "lead": "Un database può filtrare dati sensibili senza ricevere le chiavi di cifratura?",
+      "context": "BlindexTEE combina un normale server MySQL e un proxy Rust eseguito in una macchina virtuale riservata AMD SEV-SNP. Il database seleziona i candidati tramite blind index; il proxy fidato li decifra e verifica.",
+      "steps": [
+        "Record cifrati e blind index",
+        "Il database filtra",
+        "Il proxy verifica"
+      ],
+      "method": "Gli autori valutano uno scenario di gestione pazienti su due server AMD EPYC, confrontando varianti in chiaro e cifrate. Nomi e numeri di previdenza sono cifrati; tipo di query e riferimento cambiano il valore dell’overhead.",
+      "findings": [
+        "Nella ricerca di un record per identificativo, BlindexTEE ha aumentato il tempo medio del 3% rispetto a una ricerca in chiaro tramite lo stesso proxy.",
+        "Rispetto all’accesso diretto al database non protetto, la stessa ricerca ha richiesto il 237% di tempo in più. Questo confronto include anche il passaggio attraverso il proxy."
+      ],
+      "limits": "Client e proxy sono fidati. Rollback, denial of service e canali laterali sono fuori dal modello; le operazioni su colonne cifrate pongono vincoli pratici alle query.",
+      "figure": "La figura 3 degli autori confronta la selezione con e senza indice al crescere del database.",
+      "highlight": {
+        "value": "Tempi di ricerca stabili",
+        "label": "Il tempo di ricerca tramite indice per identificativo o numero di previdenza sociale è rimasto quasi costante al crescere del database."
+      }
+    },
+    "pim": {
+      "title": "Quando il calcolo si avvicina alla memoria",
+      "lead": "Il processing-in-memory (PIM) può accelerare le operazioni polinomiali usate nella cifratura omomorfica?",
+      "context": "Il lavoro studia un sistema UPMEM con processori nella memoria e valuta alcune integrazioni con OpenFHE e HElib. Distingue il tempo del kernel dal costo di trasferire dati tra host e memoria.",
+      "steps": [
+        "L’host prepara i dati",
+        "Le DPU calcolano in parallelo",
+        "I risultati tornano all’host"
+      ],
+      "method": "La macchina ha 2.048 data processing unit e 128 GB di memoria. Le misure sono la mediana di 100 prove dopo 20 esecuzioni di riscaldamento, con 16 thread CPU e 16 tasklet DPU.",
+      "findings": [
+        "Per polinomi grandi, l’addizione in memoria è risultata fino a 5 volte più veloce della CPU escludendo le copie. Per polinomi piccoli, la CPU era fino a 7 volte più veloce.",
+        "Le copie degli input e dei risultati possono annullare il vantaggio. Il beneficio dipende dalla quantità di calcolo che riutilizza i dati in memoria."
+      ],
+      "limits": "I risultati dipendono da operazione, dimensione dei dati, implementazione e hardware UPMEM. La velocità del solo kernel non equivale alle prestazioni dell’applicazione completa.",
+      "figure": "La figura originale 3 confronta operazioni polinomiali su CPU e DPU a diverse dimensioni. I trasferimenti sono essenziali per interpretare il risultato complessivo.",
+      "highlight": {
+        "value": "Fino a 5×",
+        "label": "di accelerazione rispetto alla CPU per somme di grandi polinomi, escluse le copie"
+      }
+    },
+    "dsl": {
+      "title": "Un programma, due modi di eseguirlo in sicurezza",
+      "lead": "Un piccolo linguaggio può descrivere lo stesso calcolo per la cifratura omomorfica e l’hardware fidato?",
+      "context": "Il prototipo traduce un programma condiviso in un albero sintattico interpretato da un backend di cifratura completamente omomorfica (FHE) oppure da un TEE. L’obiettivo è esplorare compromessi diversi senza riscrivere l’intero programma.",
+      "steps": [
+        "Programma e albero comuni",
+        "Interprete FHE o TEE",
+        "Risultato"
+      ],
+      "method": "La dimostrazione calcola la covarianza. I risultati sono mediati su cinque esecuzioni con Intel Xeon Gold 6326 a 16 core, Occlum SGX e una enclave page cache configurata a 64 GB.",
+      "findings": [
+        "Lo stesso programma per il calcolo della covarianza ha funzionato senza modifiche all’algoritmo sia in un ambiente fidato sia con cifratura completamente omomorfa.",
+        "Il tempo in ambiente fidato era simile a quello della versione non protetta. La cifratura omomorfa ha richiesto molto più tempo per questo calcolo."
+      ],
+      "limits": "È un prototipo iniziale dimostrato su una sola applicazione. Copertura del linguaggio, altri carichi e modelli di sicurezza richiedono ulteriore ricerca.",
+      "figure": "La figura di architettura mostra l’albero comune e i backend; la valutazione riporta le misure dell’esperimento sulla covarianza.",
+      "highlight": {
+        "value": "Un programma",
+        "label": "Lo stesso algoritmo di covarianza funziona senza modifiche con TEE e FHE."
+      }
+    },
+    "forum": {
+      "title": "Una struttura a livelli per la privacy vicino alla memoria",
+      "lead": "Come progettare un sistema che consideri il trasferimento dei dati un costo centrale?",
+      "context": "Il paper del PhD Forum propone quattro livelli: applicazioni, protocolli crittografici, orchestrazione dei dati e calcolo vicino alla memoria. La proposta esplora come ridurre i trasferimenti prima del calcolo protetto.",
+      "steps": [
+        "Applicazione e protocollo sicuro",
+        "Orchestrazione dei dati",
+        "Calcolo nella memoria"
+      ],
+      "method": "Un esperimento preliminare di somma tra vettori misura i trasferimenti tra host e DPU. Il lavoro discute anche compressione e deduplicazione come possibili modi per ridurre il movimento dei dati.",
+      "findings": [
+        "Nell’addizione vettoriale, copiare gli input nelle unità di calcolo in memoria ha richiesto fino al 51% del tempo totale. In una misura separata, la copia dei risultati verso la CPU ha raggiunto il 45%.",
+        "Un test preliminare su un array di interi ha raggiunto un rapporto di compressione di circa 1,34. Lo studio non dimostra un’accelerazione equivalente per un protocollo completo."
+      ],
+      "limits": "I dati sui trasferimenti provengono da un semplice benchmark su una piattaforma specifica. Architettura software e ottimizzazioni proposte sono preliminari.",
+      "figure": "La figura originale 2 mostra la ripartizione dell’overhead di trasferimento nell’esperimento di somma tra vettori.",
+      "highlight": {
+        "value": "≈1,34×",
+        "label": "Rapporto di compressione massimo su un array di interi nel test preliminare di compressione per byte."
+      }
+    },
+    "fortress": {
+      "title": "Proteggere i dati IoT prima che raggiungano il sistema operativo",
+      "lead": "Come mantenere private le registrazioni di un microfono anche se il sistema operativo è compromesso?",
+      "context": "Fortress colloca la memoria della periferica e la parte sensibile del driver in Arm TrustZone. Un’applicazione OP-TEE riceve i dati protetti e li cifra o filtra prima di rilasciarli. Firmware di avvio e OP-TEE restano fidati.",
+      "steps": [
+        "TrustZone isola la memoria della periferica",
+        "Il driver fidato passa i dati a un’applicazione OP-TEE",
+        "Solo l’output protetto lascia il mondo sicuro"
+      ],
+      "method": "Prototipo audio I²S su NVIDIA Jetson AGX Xavier, con OP-TEE e Jetson Linux. Gli autori usano generalmente la media di 100 esecuzioni, confrontando MMIO, copie di buffer, modalità AES e partizionamento del driver.",
+      "findings": [
+        "Il partizionamento del driver audio ha ridotto del 33,18% la quantità di codice del driver nell’ambiente fidato rispetto al driver interamente protetto.",
+        "La copia dal driver sicuro all’applicazione fidata ha richiesto circa 113 volte il tempo di una copia dal kernel Linux allo spazio utente senza svuotamento della cache e 10 000 volte con svuotamento. I rapporti riguardano solo le copie."
+      ],
+      "limits": "Il prototipo usa una sola periferica audio. Il partizionamento manuale diventa difficile con driver più grandi. Hardware, firmware di avvio e OP-TEE sono fidati; manomissione fisica, canali laterali e diniego di servizio sono esclusi.",
+      "figure": "La figura originale 8 separa i costi di copia con e senza svuotamento della cache. Le scale logaritmiche vanno lette insieme ai percorsi confrontati. La tabella 1 indica che il 66,82% del driver rimane fidato.",
+      "highlight": {
+        "value": "33,18% in meno",
+        "label": "di codice del driver audio nell’ambiente fidato dopo il partizionamento"
+      }
+    },
+    "impir": {
+      "title": "Ricerche private con il calcolo dentro la memoria",
+      "lead": "Un server può rispondere più velocemente a una richiesta privata elaborando il database dove è memorizzato?",
+      "context": "IM-PIR divide il lavoro fra CPU e DPU UPMEM. La CPU valuta le funzioni puntuali distribuite; le DPU eseguono le operazioni XOR limitate dalla memoria. Il client combina le risposte di server non collusi per recuperare il record scelto.",
+      "steps": [
+        "Il client invia una quota diversa della richiesta a ciascun server",
+        "La CPU valuta la DPF; le DPU elaborano i record",
+        "Il client combina le risposte dei server"
+      ],
+      "method": "Normalmente 2.048 DPU con 16 tasklet ciascuna; medie di dieci esecuzioni. I record occupano 32 byte. Il riferimento è un server separato con sole CPU. Caricamento iniziale del database e latenza di rete sono esclusi.",
+      "findings": [
+        "Con gruppi di 32 richieste, IM-PIR ha raggiunto un throughput lato server pari a 1,7 volte quello del PIR su CPU con 0,5 GB e superiore a 3,7 volte con 8 GB.",
+        "Il throughput di entrambi i sistemi diminuiva al crescere del database. L’elaborazione parallela dei record in memoria aumentava il vantaggio relativo di IM-PIR."
+      ],
+      "limits": "La riservatezza assume server non collusi. Le misure coprono il lavoro sul server con database già caricato in MRAM, non la latenza completa attraverso la rete. Hardware e scelta dei cluster influenzano il confronto.",
+      "figure": "La figura originale 9 confronta throughput e latenza al variare del database e del lotto di richieste. I grafici usano scale logaritmiche; caricamento iniziale e rete client-server non rientrano nelle misure.",
+      "highlight": {
+        "value": ">3,7×",
+        "label": "il throughput lato server del PIR su CPU con un database di 8 GB e gruppi di 32 richieste"
+      }
+    },
+    "pim-cache": {
+      "title": "Copiare meno dati verso il calcolo in memoria",
+      "lead": "Perché trasferire nuovamente un blocco se una copia identica è già nella memoria della DPU?",
+      "context": "PIM-CACHE calcola impronte dei blocchi sull’host e tiene traccia delle copie riutilizzabili in ciascuna DPU. I blocchi ripetuti diventano indirizzi anziché trasferimenti completi. La compressione a byte variabili si applica a dati interi adatti.",
+      "steps": [
+        "L’host calcola le impronte dei blocchi in ingresso",
+        "Invia blocchi nuovi e riferimenti ai blocchi riutilizzabili",
+        "Le DPU leggono i dati referenziati ed eseguono il calcolo"
+      ],
+      "method": "Server con 512 DPU installate; diversi esperimenti, compresa l’addizione vettoriale completa, ne usano 256. Carichi sintetici e genomici con trasferimenti seriali; generalmente mediane di 50 esecuzioni.",
+      "findings": [
+        "Nell’addizione vettoriale, PIM-CACHE ha accelerato l’intera operazione fino a 9,5 volte rispetto alla copia PIM convenzionale riutilizzando i dati in memoria.",
+        "Alla massima ridondanza, la CPU multithread era ancora circa 1,16 volte più veloce di PIM-CACHE. Il guadagno maggiore riguarda il confronto tra le due implementazioni PIM."
+      ],
+      "limits": "I benefici dipendono da ripetizioni o comprimibilità. Gli esperimenti usano l’API seriale. Il sistema tratta trasferimenti host-DPU; il ripiego adattivo per bassa ridondanza e il percorso inverso restano sviluppi futuri.",
+      "figure": "La figura originale 9 include preparazione dei dati, trasferimento e calcolo. Confronta CPU a uno e 32 thread con PIM a copia ingenua o sensibile al contenuto, per diversi livelli di ridondanza.",
+      "highlight": {
+        "value": "Fino a 9,5×",
+        "label": "di accelerazione nell’addizione vettoriale rispetto alla copia PIM convenzionale"
+      }
+    },
+    "hyppocomp": {
+      "findings": [
+        "Con cifratura completamente omomorfa, la GPU ha accelerato la moltiplicazione matriciale fino a 4,37 volte e il calcolo della similarità tra sequenze di DNA fino a 6,29 volte rispetto alla sola CPU.",
+        "Le prestazioni in ambiente fidato erano simili a quelle della versione non protetta. I guadagni della GPU riguardano solo il confronto tra le due versioni cifrate."
+      ],
+      "highlight": {
+        "value": "Fino a 7,14×",
+        "label": "di accelerazione su GPU rispetto a FHE su CPU per un’operazione condizionale su interi cifrati"
+      }
+    },
+    "vessel": {
+      "findings": [
+        "Su un solo server, Vessel ha elaborato 334 richieste al secondo contro 1 061 per MySQL con TPC-C, un calo del throughput del 69%. Con TPC-H il calo era del 72%.",
+        "Il costo variava in funzione della richiesta. Gli indici ciechi selettivi potevano limitare la ricerca, mentre le scansioni complete richiedevano di recuperare e decifrare le righe di MySQL."
+      ],
+      "highlight": {
+        "value": "Cifratura trasparente",
+        "label": "Vessel supporta join e aggregazioni SQL su database cifrati senza modifiche al client SQL o al server del database."
+      }
+    }
+  },
+  "fr": {
+    "ui": {
+      "overview": "La question",
+      "approach": "Comment cela fonctionne",
+      "evaluation": "Ce que les chercheurs ont testé",
+      "insights": "Résultats",
+      "limits": "Limites",
+      "figure": "Évaluation",
+      "original": "Voir la figure originale dans l’article",
+      "read": "Lire l’article complet",
+      "artifact": "Artefact de recherche",
+      "back": "Retour aux publications",
+      "credit": "Figure originale reproduite sous licence CC BY 4.0",
+      "method": "Dispositif expérimental",
+      "topics": "Types de demandes",
+      "contextHead": "Approche"
+    },
+    "aggregation": {
+      "title": "Un résultat commun sans dévoiler les données individuelles",
+      "lead": "Comment plusieurs participants peuvent-ils calculer un résultat commun tout en protégeant leurs contributions?",
+      "context": "L’article compare six architectures combinant environnements d’exécution de confiance (TEE), chiffrement homomorphe à seuil et transfert inconscient. Elles reposent sur différentes hypothèses de confiance dans le matériel des participants.",
+      "steps": [
+        "Données confidentielles",
+        "Agrégation protégée",
+        "Résultat commun"
+      ],
+      "method": "Les auteurs rapportent la médiane de dix exécutions dans des processus distincts sur un même serveur: 8 cœurs, 128 Go de mémoire, Intel SGX et Occlum. Une comparaison typique utilise 10 000 valeurs par participant.",
+      "findings": [
+        "Pour les requêtes non confidentielles, remplacer le chiffrement entièrement homomorphe par un environnement de confiance chez l’agrégateur a divisé le temps de communication par environ 41,46.",
+        "Le calcul seul était jusqu’à 785 fois plus rapide. Ces deux mesures portent sur des coûts distincts et la solution la plus rapide suppose que le matériel de l’agrégateur est fiable."
+      ],
+      "limits": "L’évaluation suppose des participants semi-honnêtes et exclut les canaux auxiliaires SGX. Les processus tournent sur une seule machine: ce ne sont pas des mesures sur un réseau étendu.",
+      "figure": "La figure 8 compare le temps total des variantes d’agrégation sécurisée selon le nombre de participants. Chaque participant détient 10 000 valeurs.",
+      "highlight": {
+        "value": "Jusqu’à 785×",
+        "label": "de gain de vitesse pour le calcul d’agrégation en environnement de confiance par rapport au FHE pour des requêtes non confidentielles"
+      }
+    },
+    "blindex": {
+      "title": "Interroger des données chiffrées sans confier les clés",
+      "lead": "Une base de données peut-elle filtrer des enregistrements sensibles sans recevoir les clés de chiffrement?",
+      "context": "BlindexTEE associe un serveur MySQL ordinaire à un proxy Rust dans une machine virtuelle confidentielle AMD SEV-SNP. La base sélectionne des candidats par index aveugles; le proxy de confiance les déchiffre et les vérifie.",
+      "steps": [
+        "Données chiffrées et index aveugles",
+        "La base filtre",
+        "Le proxy vérifie"
+      ],
+      "method": "Les auteurs testent un scénario de gestion de patients sur deux serveurs AMD EPYC, avec des variantes en clair et chiffrées. Les noms et numéros de sécurité sociale sont chiffrés; la requête et le point de comparaison influencent le surcoût.",
+      "findings": [
+        "Pour la recherche d’un enregistrement par identifiant, BlindexTEE a augmenté le temps moyen de 3 % par rapport à une requête en clair via le même proxy.",
+        "Par rapport à un accès direct à la base non protégée, la même recherche a pris 237 % de temps en plus. Cette comparaison inclut aussi le passage par le proxy."
+      ],
+      "limits": "Le client et le proxy sont considérés comme fiables. Le rollback, le déni de service et les canaux auxiliaires sont exclus; les colonnes chiffrées limitent certaines requêtes.",
+      "figure": "La figure 3 des auteurs compare la sélection avec et sans index lorsque la base s’agrandit.",
+      "highlight": {
+        "value": "Temps de recherche stable",
+        "label": "Le temps de recherche indexée par identifiant ou numéro de sécurité sociale est resté presque constant quand la taille de la base a augmenté."
+      }
+    },
+    "pim": {
+      "title": "Quand le calcul se rapproche de la mémoire",
+      "lead": "Le traitement en mémoire (PIM) peut-il accélérer les opérations polynomiales du chiffrement homomorphe?",
+      "context": "Le rapport étudie un système UPMEM doté de processeurs en mémoire et certaines intégrations à OpenFHE et HElib. Il distingue le temps du calcul du coût des transferts entre hôte et mémoire.",
+      "steps": [
+        "L’hôte prépare les données",
+        "Les DPU calculent en parallèle",
+        "Les résultats retournent à l’hôte"
+      ],
+      "method": "La machine comporte 2 048 unités de traitement et 128 Go de mémoire. Les mesures sont la médiane de 100 essais après 20 exécutions de préchauffage, avec 16 threads CPU et 16 tasklets DPU.",
+      "findings": [
+        "Pour les grands polynômes, l’addition en mémoire était jusqu’à 5 fois plus rapide que sur processeur hors copies. Pour les petits polynômes, le processeur était jusqu’à 7 fois plus rapide.",
+        "Les copies des entrées et des résultats peuvent annuler ce gain. Le bénéfice dépend du nombre de calculs qui réutilisent les données en mémoire."
+      ],
+      "limits": "Les résultats dépendent de l’opération, de la taille des données, de l’implémentation et du matériel UPMEM. Le gain du seul calcul ne représente pas la performance de l’application complète.",
+      "figure": "La figure originale 3 compare les opérations polynomiales sur CPU et DPU selon la taille des données. Les transferts sont indispensables pour comprendre le résultat global.",
+      "highlight": {
+        "value": "Jusqu’à 5×",
+        "label": "de gain de vitesse pour les additions de grands polynômes par rapport au processeur, hors copies"
+      }
+    },
+    "dsl": {
+      "title": "Un programme, deux modes d’exécution sécurisés",
+      "lead": "Un petit langage peut-il exprimer le même calcul pour le chiffrement homomorphe et le matériel de confiance?",
+      "context": "Le prototype traduit un programme commun en arbre syntaxique, interprété par un moteur de chiffrement entièrement homomorphe (FHE) ou par un TEE. L’objectif est d’explorer différents compromis sans réécrire tout le programme.",
+      "steps": [
+        "Programme et arbre communs",
+        "Interpréteur FHE ou TEE",
+        "Résultat"
+      ],
+      "method": "La démonstration calcule une covariance. Les résultats sont moyennés sur cinq exécutions avec un Intel Xeon Gold 6326 à 16 cœurs, Occlum SGX et une mémoire EPC configurée à 64 Go.",
+      "findings": [
+        "Le même programme de calcul de covariance a fonctionné sans modification de l’algorithme dans un environnement de confiance et sur des données chiffrées par chiffrement entièrement homomorphe.",
+        "Le temps d’exécution en environnement de confiance était proche de celui de la version sans protection. Le chiffrement homomorphe exigeait nettement plus de temps pour ce calcul."
+      ],
+      "limits": "Il s’agit d’un prototype initial démontré sur une application. La couverture du langage, d’autres charges et d’autres modèles de sécurité restent à étudier.",
+      "figure": "La figure d’architecture présente l’arbre commun et les moteurs; l’évaluation donne les mesures de la covariance.",
+      "highlight": {
+        "value": "Un programme",
+        "label": "Le même algorithme de covariance fonctionne sans modification avec les TEE et le FHE."
+      }
+    },
+    "forum": {
+      "title": "Une architecture en couches pour la confidentialité près de la mémoire",
+      "lead": "Comment concevoir un système qui traite le déplacement des données comme un coût essentiel?",
+      "context": "L’article du PhD Forum propose quatre couches: applications, protocoles cryptographiques, orchestration des données et calcul près de la mémoire. Il explore les moyens de réduire les transferts avant le calcul protégé.",
+      "steps": [
+        "Application et protocole sécurisé",
+        "Orchestration des données",
+        "Calcul côté mémoire"
+      ],
+      "method": "Une expérience préliminaire d’addition de vecteurs mesure les transferts entre l’hôte et les DPU. L’article discute aussi de la compression et de la déduplication comme pistes pour réduire les déplacements.",
+      "findings": [
+        "Pour l’addition vectorielle, la copie des entrées vers les unités de calcul en mémoire représentait jusqu’à 51 % du temps total. Le retour des résultats atteignait 45 % dans une mesure distincte.",
+        "Un essai préliminaire a atteint un taux de compression d’environ 1,34 sur un tableau d’entiers. L’étude ne démontre pas une accélération équivalente pour un protocole complet."
+      ],
+      "limits": "Les données de transfert proviennent d’un benchmark simple sur une plateforme particulière. L’architecture et les optimisations proposées sont préliminaires.",
+      "figure": "La figure originale 2 détaille le coût des transferts dans l’expérience d’addition de vecteurs.",
+      "highlight": {
+        "value": "≈1,34×",
+        "label": "Taux de compression maximal obtenu sur un tableau d’entiers lors de l’essai préliminaire de compression par octets."
+      }
+    },
+    "fortress": {
+      "title": "Protéger les données IoT avant le système d’exploitation",
+      "lead": "Comment garder un enregistrement privé même si le système d’exploitation est compromis?",
+      "context": "Fortress place la mémoire du périphérique et la partie sensible du pilote dans Arm TrustZone. Une application OP-TEE chiffre ou filtre les données avant leur sortie. Le micrologiciel de démarrage et OP-TEE restent fiables.",
+      "steps": [
+        "TrustZone isole la mémoire du périphérique",
+        "Le pilote fiable transmet les données à une application OP-TEE",
+        "Seule la sortie protégée quitte le monde sécurisé"
+      ],
+      "method": "Prototype audio I²S sur NVIDIA Jetson AGX Xavier, avec OP-TEE et Jetson Linux. Généralement moyenne de 100 exécutions: MMIO, copies de tampons, modes AES et partitionnement du pilote.",
+      "findings": [
+        "Le partitionnement du pilote audio a réduit de 33,18 % le volume de code du pilote placé dans l’environnement de confiance par rapport au pilote intégral.",
+        "La copie du pilote sécurisé vers l’application de confiance prenait environ 113 fois le temps d’une copie du noyau Linux vers l’espace utilisateur sans vidage du cache, et 10 000 fois avec vidage. Ces rapports concernent uniquement les copies."
+      ],
+      "limits": "Un seul périphérique audio est prototypé. Le partitionnement manuel devient difficile pour les grands pilotes. Matériel, démarrage et OP-TEE sont fiables; attaques physiques, canaux auxiliaires et déni de service sont exclus.",
+      "figure": "La figure originale 8 sépare les copies avec et sans vidage du cache. Les axes logarithmiques se lisent avec les chemins comparés. Selon le tableau 1, 66,82 % du pilote reste fiable.",
+      "highlight": {
+        "value": "33,18 % de moins",
+        "label": "de code du pilote audio dans l’environnement de confiance après partitionnement"
+      }
+    },
+    "impir": {
+      "title": "Des requêtes privées traitées dans la mémoire",
+      "lead": "Un serveur peut-il accélérer une requête privée en traitant la base là où elle est stockée?",
+      "context": "IM-PIR répartit le travail entre CPU et DPU UPMEM. Le CPU évalue les fonctions ponctuelles distribuées; les DPU exécutent les XOR limités par la mémoire. Le client combine les réponses de serveurs non complices pour retrouver son enregistrement.",
+      "steps": [
+        "Le client envoie une part différente à chaque serveur",
+        "Le CPU évalue la DPF; les DPU traitent les enregistrements",
+        "Le client combine les réponses"
+      ],
+      "method": "Normalement 2 048 DPU, 16 tasklets chacune; moyenne de dix exécutions. Enregistrements de 32 octets et serveur CPU séparé comme référence. Chargement initial et latence réseau sont exclus.",
+      "findings": [
+        "Par lots de 32 requêtes, le débit serveur de IM-PIR atteignait 1,7 fois celui du PIR sur processeur pour 0,5 Go et plus de 3,7 fois pour 8 Go.",
+        "Le débit des deux systèmes diminuait avec la taille de la base. Le traitement parallèle des enregistrements en mémoire augmentait toutefois l’avantage relatif de IM-PIR."
+      ],
+      "limits": "La confidentialité suppose des serveurs non complices. Les mesures portent sur le serveur avec la base préchargée en MRAM, pas sur la latence réseau complète. Matériel et regroupement des DPU influencent les résultats.",
+      "figure": "La figure originale 9 compare débit et latence selon la taille de la base et des lots. Les axes sont logarithmiques. Le chargement initial et le réseau client-serveur ne sont pas mesurés.",
+      "highlight": {
+        "value": ">3,7×",
+        "label": "le débit serveur du PIR sur processeur pour une base de 8 Go et des lots de 32 requêtes"
+      }
+    },
+    "pim-cache": {
+      "title": "Copier moins de données vers le calcul en mémoire",
+      "lead": "Pourquoi retransférer un bloc dont une copie identique est déjà dans la mémoire du DPU?",
+      "context": "PIM-CACHE calcule des empreintes sur l’hôte et suit les blocs réutilisables dans chaque DPU. Les répétitions deviennent des adresses plutôt que des copies complètes. Une compression à octets variables vise les entiers adaptés.",
+      "steps": [
+        "L’hôte calcule les empreintes des blocs",
+        "Il transfère nouveaux blocs et références aux blocs conservés",
+        "Les DPU lisent les références et calculent"
+      ],
+      "method": "Serveur avec 512 DPU installées; plusieurs expériences, dont l’addition vectorielle complète, en utilisent 256. Charges synthétiques et génomiques, transferts série; généralement médianes de 50 exécutions.",
+      "findings": [
+        "Pour l’addition vectorielle, PIM-CACHE a accéléré le traitement de bout en bout jusqu’à 9,5 fois par rapport à la copie PIM classique en réutilisant les données en mémoire.",
+        "À redondance maximale, le processeur multithread restait environ 1,16 fois plus rapide que PIM-CACHE. Le gain supérieur concerne les deux implémentations PIM."
+      ],
+      "limits": "Le gain dépend des répétitions et de la compressibilité. Les expériences utilisent l’API série. Le système vise les transferts hôte-DPU; repli adaptatif et transferts inverses restent des perspectives.",
+      "figure": "La figure originale 9 inclut préparation, transfert et calcul. Elle compare CPU à un et 32 threads et PIM avec copies naïves ou sensibles au contenu, selon le niveau de redondance.",
+      "highlight": {
+        "value": "Jusqu’à 9,5×",
+        "label": "de gain de vitesse pour l’addition vectorielle par rapport à la copie PIM classique"
+      }
+    },
+    "hyppocomp": {
+      "findings": [
+        "Pour le chiffrement entièrement homomorphe, le GPU a accéléré la multiplication matricielle jusqu’à 4,37 fois et le calcul du score de similarité de séquences ADN jusqu’à 6,29 fois par rapport au processeur seul.",
+        "Les temps en environnement de confiance étaient proches de ceux de la version sans protection. Les gains du GPU comparent uniquement les deux versions chiffrées."
+      ],
+      "highlight": {
+        "value": "Jusqu’à 7,14×",
+        "label": "de gain sur GPU par rapport au FHE sur processeur pour une opération conditionnelle sur des entiers chiffrés"
+      }
+    },
+    "vessel": {
+      "findings": [
+        "Sur un seul serveur, Vessel a traité 334 requêtes par seconde contre 1 061 pour MySQL avec TPC-C, soit une baisse de débit de 69 %. Avec TPC-H, la baisse était de 72 %.",
+        "Le coût variait selon la requête. Les index aveugles sélectifs pouvaient restreindre la recherche, tandis qu’un parcours complet imposait de récupérer et de déchiffrer les lignes de MySQL."
+      ],
+      "highlight": {
+        "value": "Chiffrement transparent",
+        "label": "Vessel prend en charge les jointures et agrégations SQL sur des bases chiffrées sans modifier le client SQL ni le serveur de base de données."
+      }
+    }
+  },
+  "de": {
+    "ui": {
+      "overview": "Die Fragestellung",
+      "approach": "So funktioniert es",
+      "evaluation": "Was untersucht wurde",
+      "insights": "Ergebnisse",
+      "limits": "Grenzen",
+      "figure": "Evaluation",
+      "original": "Originalabbildung in der Arbeit öffnen",
+      "read": "Vollständige Arbeit lesen",
+      "artifact": "Forschungsartefakt",
+      "back": "Zurück zu den Publikationen",
+      "credit": "Originalabbildung unter CC BY 4.0 wiedergegeben",
+      "method": "Versuchsaufbau",
+      "topics": "Anliegen",
+      "contextHead": "Ansatz"
+    },
+    "aggregation": {
+      "title": "Ein gemeinsames Ergebnis ohne offene Einzeldaten",
+      "lead": "Wie können mehrere Beteiligte gemeinsam rechnen und dabei ihre einzelnen Beiträge geheim halten?",
+      "context": "Die Arbeit vergleicht sechs Architekturen aus vertrauenswürdigen Ausführungsumgebungen (TEE), Schwellenwertverfahren mit homomorpher Verschlüsselung und Oblivious Transfer. Sie setzen unterschiedliches Vertrauen in die Hardware der Beteiligten voraus.",
+      "steps": [
+        "Vertrauliche Eingaben",
+        "Geschützte Aggregation",
+        "Gemeinsames Ergebnis"
+      ],
+      "method": "Die Autoren berichten den Median von zehn Läufen mit getrennten Prozessen auf einem Server: 8 Kerne, 128 GB Speicher, Intel SGX und Occlum. Ein typischer Vergleich verwendet 10.000 Werte je Datenanbieter.",
+      "findings": [
+        "Bei nicht vertraulichen Anfragen sank die Kommunikationszeit um etwa den Faktor 41,46, wenn der Aggregator eine vertrauenswürdige Ausführungsumgebung anstelle vollständig homomorpher Verschlüsselung verwendete.",
+        "Die reine Berechnung war bis zu 785-mal so schnell. Die Messwerte betreffen unterschiedliche Kosten. Die schnellere Variante setzt Vertrauen in die Hardware des Aggregators voraus."
+      ],
+      "limits": "Die Bewertung geht von semi-ehrlichen Beteiligten aus und schließt SGX-Seitenkanäle aus. Die Prozesse liefen auf einer Maschine; die Zahlen messen kein Weitverkehrsnetz.",
+      "figure": "Abbildung 8 vergleicht die Gesamtlaufzeit der Aggregationsvarianten bei steigender Teilnehmerzahl und 10 000 Werten pro Teilnehmer.",
+      "highlight": {
+        "value": "Bis zu 785×",
+        "label": "schnellere Aggregationsberechnung in einer vertrauenswürdigen Umgebung gegenüber FHE bei nicht vertraulichen Anfragen"
+      }
+    },
+    "blindex": {
+      "title": "Verschlüsselte Daten abfragen, ohne Schlüssel weiterzugeben",
+      "lead": "Kann eine Datenbank sensible Datensätze filtern, ohne die Verschlüsselungsschlüssel zu erhalten?",
+      "context": "BlindexTEE verbindet einen gewöhnlichen MySQL-Server mit einem Rust-Proxy in einer vertraulichen AMD-SEV-SNP-VM. Die Datenbank wählt Kandidaten über Blindindizes; der vertrauenswürdige Proxy entschlüsselt und prüft sie.",
+      "steps": [
+        "Verschlüsselte Daten und Blindindizes",
+        "Datenbank filtert",
+        "Proxy überprüft"
+      ],
+      "method": "Die Autoren testen eine Patientenverwaltung auf zwei AMD-EPYC-Servern mit Klartext- und verschlüsselten Varianten. Namen und Sozialversicherungsnummern sind verschlüsselt; Abfrage und Vergleichsbasis beeinflussen den Mehraufwand.",
+      "findings": [
+        "Bei der Suche nach einem Datensatz anhand seiner ID benötigte BlindexTEE durchschnittlich 3 % mehr Zeit als eine Klartextanfrage über denselben Proxy.",
+        "Gegenüber dem direkten Zugriff auf die ungeschützte Datenbank dauerte dieselbe Suche 237 % länger. Dieser Vergleich umfasst auch den Aufwand für den Proxy."
+      ],
+      "limits": "Client und Proxy gelten als vertrauenswürdig. Rollback, Denial of Service und Seitenkanäle sind ausgeschlossen; verschlüsselte Spalten begrenzen manche Abfragen.",
+      "figure": "Abbildung 3 der Autoren vergleicht die Auswahl mit und ohne Index bei wachsender Datenbank.",
+      "highlight": {
+        "value": "Stabile Suchzeiten",
+        "label": "Die Dauer der indexgestützten Suche nach ID oder Sozialversicherungsnummer blieb bei wachsender Testdatenbank nahezu konstant."
+      }
+    },
+    "pim": {
+      "title": "Wenn Berechnung näher zum Speicher rückt",
+      "lead": "Kann Processing-in-Memory (PIM) die Polynomoperationen homomorpher Verschlüsselung beschleunigen?",
+      "context": "Der Erfahrungsbericht untersucht ein UPMEM-System mit Prozessoren im Speicher und ausgewählte Integrationen mit OpenFHE und HElib. Er trennt die reine Rechenzeit vom Datentransfer zwischen Host und Speicher.",
+      "steps": [
+        "Host bereitet Daten vor",
+        "DPUs rechnen parallel",
+        "Ergebnisse zurück zum Host"
+      ],
+      "method": "Das System besitzt 2.048 Verarbeitungseinheiten und 128 GB Speicher. Berichtet wird der Median aus 100 Messläufen nach 20 Aufwärmläufen mit 16 CPU-Threads und 16 DPU-Tasklets.",
+      "findings": [
+        "Bei grossen Polynomen war die reine Addition im Speicher bis zu 5-mal so schnell wie auf der CPU. Bei kleinen Polynomen war die CPU bis zu 7-mal so schnell.",
+        "Das Kopieren der Eingaben und Ergebnisse kann den Vorteil aufheben. Entscheidend ist, wie viele Berechnungen die Daten im Speicher wiederverwenden."
+      ],
+      "limits": "Die Ergebnisse hängen von Operation, Datengröße, Implementierung und UPMEM-Hardware ab. Ein schnellerer Rechenkern bedeutet nicht dieselbe Beschleunigung für die gesamte Anwendung.",
+      "figure": "Die originale Abbildung 3 vergleicht CPU- und DPU-Polynomoperationen für verschiedene Datengrößen. Transfers sind für das Gesamtergebnis entscheidend.",
+      "highlight": {
+        "value": "Bis zu 5×",
+        "label": "schnellere Addition grosser Polynome gegenüber der CPU ohne Kopierzeit"
+      }
+    },
+    "dsl": {
+      "title": "Ein Programm, zwei sichere Ausführungswege",
+      "lead": "Kann eine kleine Sprache denselben Rechenvorgang für homomorphe Verschlüsselung und vertrauenswürdige Hardware ausdrücken?",
+      "context": "Der Prototyp übersetzt ein gemeinsames Programm in einen Syntaxbaum, den ein Backend für vollständig homomorphe Verschlüsselung (FHE) oder ein TEE interpretiert. So lassen sich unterschiedliche Kompromisse untersuchen, ohne das Programm neu zu schreiben.",
+      "steps": [
+        "Gemeinsames Programm und Syntaxbaum",
+        "FHE- oder TEE-Interpreter",
+        "Ergebnis"
+      ],
+      "method": "Die Machbarkeitsstudie berechnet Kovarianz. Die Ergebnisse sind Mittelwerte aus fünf Läufen auf einem Intel Xeon Gold 6326 mit 16 Kernen, Occlum SGX und 64 GB konfiguriertem EPC.",
+      "findings": [
+        "Dasselbe Programm zur Berechnung der Kovarianz lief ohne Änderungen am Algorithmus sowohl in einer vertrauenswürdigen Umgebung als auch mit vollständig homomorpher Verschlüsselung.",
+        "Die Laufzeit in der vertrauenswürdigen Umgebung war mit der ungeschützten Variante vergleichbar. Die homomorphe Verschlüsselung erforderte für diese Berechnung deutlich mehr Zeit."
+      ],
+      "limits": "Es handelt sich um einen frühen Prototyp mit einer demonstrierten Anwendung. Sprachumfang, weitere Arbeitslasten und Sicherheitsmodelle bleiben Forschungsfragen.",
+      "figure": "Die Architekturabbildung zeigt den gemeinsamen Syntaxbaum und die Backends; die Evaluation enthält die Kovarianzmessungen.",
+      "highlight": {
+        "value": "Ein Programm",
+        "label": "Derselbe Kovarianzalgorithmus lief unverändert mit TEE und FHE."
+      }
+    },
+    "forum": {
+      "title": "Eine Schichtenarchitektur für Datenschutz am Speicher",
+      "lead": "Wie lässt sich ein System entwerfen, das Datenbewegung als wesentlichen Kostenfaktor behandelt?",
+      "context": "Der PhD-Forum-Beitrag schlägt vier Schichten vor: Anwendungen, kryptografische Protokolle, Datenorchestrierung und Berechnung nahe am Speicher. Er untersucht Möglichkeiten, Übertragungen vor der geschützten Verarbeitung zu verringern.",
+      "steps": [
+        "Anwendung und sicheres Protokoll",
+        "Datenorchestrierung",
+        "Berechnung am Speicher"
+      ],
+      "method": "Ein vorläufiger Versuch zur Vektoraddition misst Transfers zwischen Host und DPUs. Kompression und Deduplizierung werden als mögliche Wege zur Verringerung der Datenbewegung diskutiert.",
+      "findings": [
+        "Bei der Vektoraddition entfielen bis zu 51 % der Laufzeit auf das Kopieren der Eingaben zu den Recheneinheiten im Speicher. In einer separaten Messung entfielen bis zu 45 % auf das Zurückkopieren der Ergebnisse.",
+        "Ein erster Test mit einem Feld ganzer Zahlen ergab einen Kompressionsfaktor von etwa 1,34. Eine entsprechende Beschleunigung eines vollständigen Datenschutzprotokolls wurde nicht nachgewiesen."
+      ],
+      "limits": "Die Transferdaten stammen aus einem einfachen Benchmark auf einer bestimmten Plattform. Softwarearchitektur und vorgeschlagene Optimierungen sind vorläufig.",
+      "figure": "Die originale Abbildung 2 zeigt die Aufteilung des Transferaufwands beim Vektoradditionsversuch.",
+      "highlight": {
+        "value": "≈1,34×",
+        "label": "Maximaler Kompressionsfaktor für ein Feld ganzer Zahlen im Vorversuch zur byteweisen Kompression."
+      }
+    },
+    "fortress": {
+      "title": "IoT-Daten vor dem Betriebssystem schützen",
+      "lead": "Wie bleiben Mikrofonaufnahmen auch bei einem kompromittierten Betriebssystem vertraulich?",
+      "context": "Fortress verlagert Peripheriespeicher und sensible Treiberteile in Arm TrustZone. Eine OP-TEE-Anwendung verschlüsselt oder filtert Daten vor ihrer Freigabe. Boot-Firmware und OP-TEE bleiben vertrauenswürdig.",
+      "steps": [
+        "TrustZone isoliert den Peripheriespeicher",
+        "Der vertrauenswürdige Treiber übergibt Daten an OP-TEE",
+        "Nur geschützte Ausgabe verlässt die sichere Welt"
+      ],
+      "method": "I²S-Audioprototyp auf NVIDIA Jetson AGX Xavier mit OP-TEE und Jetson Linux. Meist Mittelwerte aus 100 Läufen: MMIO, Pufferkopien, AES-Modi und Treiberaufteilung.",
+      "findings": [
+        "Durch die Aufteilung des Audiotreibers sank die Menge des Treibercodes in der vertrauenswürdigen Umgebung gegenüber dem vollständig geschützten Treiber um 33,18 %.",
+        "Das Kopieren vom geschützten Treiber zur vertrauenswürdigen Anwendung dauerte ohne Cache-Leerung etwa 113-mal und mit Cache-Leerung etwa 10 000-mal so lange wie eine Kopie vom Linux-Kernel in den Benutzerbereich. Dies betrifft nur Kopiervorgänge."
+      ],
+      "limits": "Der Prototyp umfasst ein Audiogerät. Manuelle Aufteilung ist für große Treiber schwierig. Hardware, Boot-Firmware und OP-TEE sind vertrauenswürdig; physische Angriffe, Seitenkanäle und Denial of Service sind ausgeschlossen.",
+      "figure": "Originalabbildung 8 trennt Kopien mit und ohne Cache-Leerung. Logarithmische Achsen und Vergleichspfade gehören zusammen. Laut Tabelle 1 bleiben 66,82 % des Treibers vertrauenswürdig.",
+      "highlight": {
+        "value": "33,18 % weniger",
+        "label": "Audiotreibercode in der vertrauenswürdigen Umgebung nach der Aufteilung"
+      }
+    },
+    "impir": {
+      "title": "Private Abfragen direkt im Speicher verarbeiten",
+      "lead": "Kann ein Server private Abfragen schneller beantworten, wenn er die Daten am Speicherort verarbeitet?",
+      "context": "IM-PIR verteilt Arbeit auf CPU und UPMEM-DPUs. Die CPU berechnet verteilte Punktfunktionen; DPUs übernehmen speichergebundene XOR-Operationen. Der Client kombiniert Antworten nicht zusammenarbeitender Server zum gewünschten Datensatz.",
+      "steps": [
+        "Der Client sendet jedem Server einen anderen Abfrageanteil",
+        "CPU berechnet die DPF; DPUs verarbeiten Datensätze",
+        "Der Client kombiniert die Antworten"
+      ],
+      "method": "Normalerweise 2.048 DPUs mit je 16 Tasklets; Mittelwerte aus zehn Läufen. Datensätze mit 32 Byte, separater CPU-Server als Referenz. Anfängliches Laden und Netzwerklatenz sind ausgeschlossen.",
+      "findings": [
+        "Bei Gruppen von 32 Anfragen erreichte IM-PIR serverseitig bei 0,5 GB den 1,7-fachen und bei 8 GB mehr als den 3,7-fachen Durchsatz der CPU-basierten PIR-Implementierung.",
+        "Mit wachsender Datenbank sank der Durchsatz beider Systeme. Die parallele Verarbeitung der Datensätze im Speicher vergrösserte den relativen Vorteil von IM-PIR."
+      ],
+      "limits": "Datenschutz setzt nicht zusammenarbeitende Server voraus. Gemessen wird serverseitige Arbeit mit vorgeladener MRAM-Datenbank, keine vollständige Netzwerklatenz. Hardware und DPU-Gruppierung beeinflussen den Vergleich.",
+      "figure": "Originalabbildung 9 vergleicht Durchsatz und Latenz für Datenbank- und Stapelgrößen. Die Skalen sind logarithmisch; anfängliches Laden und Client-Server-Netzwerk sind nicht enthalten.",
+      "highlight": {
+        "value": ">3,7×",
+        "label": "Serverdurchsatz gegenüber CPU-basiertem PIR bei einer Datenbank von 8 GB und Gruppen von 32 Anfragen"
+      }
+    },
+    "pim-cache": {
+      "title": "Weniger Daten zum Processing-in-Memory kopieren",
+      "lead": "Warum einen Block erneut übertragen, wenn eine identische Kopie bereits im DPU-Speicher liegt?",
+      "context": "PIM-CACHE berechnet Block-Fingerprints auf dem Host und verfolgt wiederverwendbare Blöcke je DPU. Wiederholungen werden durch Adressen ersetzt. Variable-Byte-Kompression unterstützt geeignete Ganzzahldaten.",
+      "steps": [
+        "Host berechnet Fingerprints eingehender Blöcke",
+        "Neue Blöcke und Verweise werden übertragen",
+        "DPUs lesen die referenzierten Daten und rechnen"
+      ],
+      "method": "Server mit 512 installierten DPUs; mehrere Versuche einschließlich vollständiger Vektoraddition nutzen 256. Synthetische und Genomdaten mit seriellen Transfers; normalerweise Mediane aus 50 Läufen.",
+      "findings": [
+        "Bei der Vektoraddition beschleunigte PIM-CACHE den gesamten Ablauf gegenüber herkömmlichen PIM-Kopien um bis zum Faktor 9,5, indem es vorhandene Daten wiederverwendete.",
+        "Bei maximaler Redundanz war die CPU mit mehreren Threads immer noch etwa 1,16-mal so schnell wie PIM-CACHE. Der grössere Gewinn bezieht sich auf die beiden PIM-Varianten."
+      ],
+      "limits": "Der Nutzen hängt von Wiederholungen und Komprimierbarkeit ab. Getestet wird die serielle API. Der Entwurf behandelt Host-DPU-Transfers; adaptive Rückfallstrategie und Rücktransfers bleiben zukünftige Arbeit.",
+      "figure": "Originalabbildung 9 umfasst Vorbereitung, Transfer und Berechnung. Sie vergleicht CPU mit einem und 32 Threads sowie PIM mit naivem oder inhaltsabhängigem Kopieren für verschiedene Redundanzgrade.",
+      "highlight": {
+        "value": "Bis zu 9,5×",
+        "label": "schnellere Vektoraddition gegenüber herkömmlichen PIM-Kopien"
+      }
+    },
+    "hyppocomp": {
+      "findings": [
+        "Bei vollständig homomorpher Verschlüsselung beschleunigte die GPU die Matrixmultiplikation gegenüber der CPU um bis zum Faktor 4,37 und die Ähnlichkeitsbewertung von DNA-Sequenzen um bis zum Faktor 6,29.",
+        "Die vertrauenswürdige Ausführungsumgebung erzielte ähnliche Laufzeiten wie die ungeschützte Variante. Die GPU-Vergleiche beziehen sich ausschliesslich auf die beiden verschlüsselten Varianten."
+      ],
+      "highlight": {
+        "value": "Bis zu 7,14×",
+        "label": "schnellere Ausführung einer bedingten Auswahl verschlüsselter Ganzzahlen auf der GPU gegenüber FHE auf der CPU"
+      }
+    },
+    "vessel": {
+      "findings": [
+        "Auf einem Server erreichte Vessel im TPC-C-Test 334 Anfragen pro Sekunde gegenüber 1 061 bei MySQL. Das entspricht einem um 69 % geringeren Durchsatz. Bei TPC-H betrug der Rückgang 72 %.",
+        "Die Kosten hingen von der Anfrage ab. Selektive Blindindizes konnten die Suche eingrenzen. Bei vollständigen Tabellendurchläufen musste Vessel die Zeilen aus MySQL abrufen und entschlüsseln."
+      ],
+      "highlight": {
+        "value": "Transparente Verschlüsselung",
+        "label": "Vessel unterstützt SQL-Joins und Aggregationen auf verschlüsselten Datenbanken ohne Änderungen am SQL-Client oder am Datenbankserver."
+      }
+    }
+  }
+}

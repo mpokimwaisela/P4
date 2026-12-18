@@ -1,0 +1,88 @@
+{
+  "checked": "2026-11-09",
+  "findings": [
+    {
+      "id": "aggregation",
+      "status": "Published paper with implemented architectures and experimental evaluation",
+      "sourceUrl": "https://arxiv.org/html/2504.08325v1",
+      "sections": [
+        "4.3 Secure aggregation variants",
+        "5 Implementation",
+        "6 Evaluation"
+      ]
+    },
+    {
+      "id": "dsl",
+      "status": "Preliminary language prototype and evaluation",
+      "sourceUrl": "https://arxiv.org/html/2505.20912v1",
+      "sections": [
+        "3 Architecture",
+        "4 Preliminary results"
+      ]
+    },
+    {
+      "id": "blindex",
+      "status": "Implemented database proxy and micro/macrobenchmark evaluation",
+      "sourceUrl": "https://arxiv.org/html/2411.02084v1",
+      "sections": [
+        "4 Double-filtering",
+        "5 Security Analysis",
+        "6 Evaluation"
+      ]
+    },
+    {
+      "id": "pim",
+      "status": "Experience report using real UPMEM hardware and HE-library integrations",
+      "sourceUrl": "https://arxiv.org/html/2412.09144v1",
+      "sections": [
+        "IV Evaluation",
+        "V Discussion"
+      ]
+    },
+    {
+      "id": "forum",
+      "status": "PhD research architecture with preliminary experiments",
+      "sourceUrl": "https://arxiv.org/html/2409.16777v1",
+      "sections": [
+        "II Research methodology and approach",
+        "IV Conclusion"
+      ]
+    },
+    {
+      "id": "fortress",
+      "status": "Full research story with source figures, measured results and explicit scope",
+      "sourceUrl": "https://arxiv.org/html/2312.02542v2",
+      "sections": [
+        "3 Threat model",
+        "4 Architecture",
+        "6 Evaluation",
+        "9 Limitations"
+      ]
+    },
+    {
+      "id": "impir",
+      "status": "Full research story with source figures, measured results and explicit scope",
+      "sourceUrl": "https://arxiv.org/html/2509.06514v2",
+      "sections": [
+        "3 Design",
+        "5.1 Evaluation methodology",
+        "5.3 Throughput and latency"
+      ]
+    },
+    {
+      "id": "pim-cache",
+      "status": "Full research story with source figures, measured results and explicit scope",
+      "sourceUrl": "https://arxiv.org/html/2603.23762v2",
+      "sections": [
+        "4 System design",
+        "6.1 Experimental setup",
+        "6.6 End-to-end evaluation",
+        "6.8 Discussion"
+      ]
+    }
+  ],
+  "code": {
+    "url": "https://github.com/Yuhala/pim-benchmarks",
+    "relationship": "The authors’ README links these microbenchmarks to the SRDS 2024 PIM/HE paper. This is companion software, not a complete P4 platform release."
+  }
+}

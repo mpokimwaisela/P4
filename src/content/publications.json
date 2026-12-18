@@ -1,0 +1,168 @@
+[
+  {
+    "id": "pim-cache",
+    "year": 2026,
+    "venue": "ACM/IFIP Middleware",
+    "title": "PIM-CACHE: High-Efficiency Content-Aware Copy for Processing-In-Memory",
+    "authors": "Peterson Yuhala, Mpoki Mwaisela, Pascal Felber, Valerio Schiavoni",
+    "doi": "https://doi.org/10.1145/3801927.3810462",
+    "open": "https://dl.acm.org/doi/epdf/10.1145/3801927.3810462",
+    "sourceUrl": "https://doi.org/10.1145/3801927.3810462",
+    "area": "WP2",
+    "status": "published",
+    "proceedings": {
+      "booktitle": "Proceedings of the 27th International Middleware Conference",
+      "publisher": "ACM",
+      "pages": "15--27"
+    }
+  },
+  {
+    "id": "hyppocomp",
+    "year": 2026,
+    "venue": "IEEE SRDS",
+    "title": "HyPPoComp: Flexible Privacy-Preserving Data Processing in Hybrid Environments",
+    "authors": "Romain de Laage, Pascal Felber, Valerio Schiavoni",
+    "artifact": {
+      "code": "https://doi.org/10.5281/zenodo.17799786"
+    },
+    "doi": null,
+    "open": null,
+    "sourceUrl": "https://srds-conference.org/2026/index.php/accepted-papers/index.html",
+    "area": "WP1 · WP3",
+    "status": "doi-pending"
+  },
+  {
+    "id": "vessel",
+    "year": 2026,
+    "venue": "SSS",
+    "title": "Vessel: Transparent Database Encryption with SSE Indexes",
+    "authors": "Louis Vialar, Valerio Schiavoni, Pascal Felber",
+    "doi": null,
+    "open": null,
+    "sourceUrl": null,
+    "area": "WP1 · WP3",
+    "status": "proceedings-pending"
+  },
+  {
+    "id": "impir",
+    "artifact": {
+      "code": "https://github.com/mpokimwaisela/IM-PIR"
+    },
+    "year": 2025,
+    "venue": "ACM/IFIP Middleware",
+    "title": "IM-PIR: In-Memory Private Information Retrieval",
+    "authors": "Mpoki Mwaisela, Peterson Yuhala, Pascal Felber, Valerio Schiavoni",
+    "doi": "https://doi.org/10.1145/3721462.3770764",
+    "open": "https://arxiv.org/abs/2509.06514",
+    "sourceUrl": "https://arxiv.org/html/2509.06514v2",
+    "area": "WP2",
+    "status": "published",
+    "proceedings": {
+      "booktitle": "Proceedings of the 26th International Middleware Conference",
+      "publisher": "ACM",
+      "pages": "16--30"
+    }
+  },
+  {
+    "id": "aggregation",
+    "year": 2025,
+    "venue": "ACM DEBS",
+    "title": "Practical Secure Aggregation by Combining Cryptography and Trusted Execution Environments",
+    "authors": "Romain de Laage, Peterson Yuhala, François-Xavier Wicht, Pascal Felber, Christian Cachin, Valerio Schiavoni",
+    "doi": "https://doi.org/10.1145/3701717.3730543",
+    "open": "https://arxiv.org/abs/2504.08325",
+    "acknowledgement": "https://arxiv.org/html/2504.08325v1",
+    "area": "WP1 · WP3",
+    "proceedings": {
+      "booktitle": "Proceedings of the 19th ACM International Conference on Distributed and Event-based Systems",
+      "publisher": "ACM",
+      "pages": "152--163"
+    }
+  },
+  {
+    "id": "dsl",
+    "year": 2025,
+    "venue": "ACM DEBS",
+    "title": "Towards a DSL for hybrid secure computation",
+    "authors": "Romain de Laage",
+    "doi": "https://doi.org/10.1145/3701717.3733225",
+    "open": "https://arxiv.org/abs/2505.20912",
+    "acknowledgement": "https://arxiv.org/pdf/2505.20912",
+    "area": "WP3",
+    "proceedings": {
+      "booktitle": "Proceedings of the 19th ACM International Conference on Distributed and Event-based Systems",
+      "publisher": "ACM",
+      "pages": "241--242"
+    }
+  },
+  {
+    "id": "blindex",
+    "year": 2024,
+    "venue": "SSS",
+    "title": "BlindexTEE: A Blind Index Approach Towards TEE-Supported End-to-End Encrypted DBMS",
+    "authors": "Louis Vialar, Jämes Ménétrey, Valerio Schiavoni, Pascal Felber",
+    "doi": "https://doi.org/10.1007/978-3-031-74498-3_19",
+    "open": "https://arxiv.org/abs/2411.02084",
+    "acknowledgement": "https://arxiv.org/html/2411.02084v1",
+    "area": "WP1 · WP3",
+    "proceedings": {
+      "booktitle": "Stabilization, Safety, and Security of Distributed Systems",
+      "publisher": "Springer",
+      "pages": "260--276"
+    }
+  },
+  {
+    "id": "pim",
+    "year": 2024,
+    "venue": "IEEE SRDS",
+    "title": "Evaluating the Potential of In-Memory Processing to Accelerate Homomorphic Encryption: Practical Experience Report",
+    "authors": "Mpoki Mwaisela, Joel Hari, Peterson Yuhala, Jämes Ménétrey, Pascal Felber, Valerio Schiavoni",
+    "doi": "https://doi.org/10.1109/SRDS64841.2024.00019",
+    "open": "https://arxiv.org/abs/2412.09144",
+    "acknowledgement": "https://arxiv.org/pdf/2412.09144",
+    "area": "WP2",
+    "proceedings": {
+      "booktitle": "2024 43rd International Symposium on Reliable Distributed Systems (SRDS)",
+      "publisher": "IEEE",
+      "pages": "92--103"
+    }
+  },
+  {
+    "id": "forum",
+    "year": 2024,
+    "venue": "IEEE SRDS · PhD Forum",
+    "title": "PhD Forum: Efficient Privacy-Preserving Processing via Memory-Centric Computing",
+    "authors": "Mpoki Mwaisela",
+    "doi": "https://doi.org/10.1109/SRDS64841.2024.00039",
+    "open": "https://arxiv.org/abs/2409.16777",
+    "acknowledgement": "https://arxiv.org/pdf/2409.16777",
+    "area": "WP2",
+    "proceedings": {
+      "booktitle": "2024 43rd International Symposium on Reliable Distributed Systems (SRDS)",
+      "publisher": "IEEE",
+      "pages": "322--325"
+    }
+  },
+  {
+    "id": "fortress",
+    "year": 2024,
+    "venue": "ACM SAC",
+    "title": "Fortress: Securing IoT Peripherals with Trusted Execution Environments",
+    "authors": "Peterson Yuhala, Jämes Ménétrey, Pascal Felber, Marcelo Pasin, Valerio Schiavoni",
+    "doi": "https://doi.org/10.1145/3605098.3635994",
+    "open": "https://arxiv.org/pdf/2312.02542",
+    "sourceUrl": "https://arxiv.org/html/2312.02542v2",
+    "acknowledgement": "https://arxiv.org/pdf/2312.02542",
+    "area": "WP1",
+    "status": "published",
+    "artifact": {
+      "code": "https://gitlab.com/Yuhala/jetson-xavier",
+      "source": "https://yuhala.github.io/publications/"
+    },
+    "proceedings": {
+      "booktitle": "Proceedings of the 39th ACM/SIGAPP Symposium on Applied Computing",
+      "publisher": "ACM",
+      "pages": "243--250"
+    }
+  }
+]

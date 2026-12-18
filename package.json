@@ -1,0 +1,16 @@
+{
+  "name": "p4-website",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "author": "Vincenzo Di Perna",
+  "description": "P4 website, University of Neuchâtel"
+}

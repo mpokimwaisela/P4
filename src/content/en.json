@@ -1,0 +1,264 @@
+{
+  "home": "Home",
+  "project": "Project",
+  "results": "Publications",
+  "team": "Team",
+  "contact": "Contact",
+  "skip": "Skip to content",
+  "nav": "Navigation",
+  "language": "Language",
+  "menu": "Menu",
+  "back": "Back to top",
+  "university": "University of Neuchâtel",
+  "institute": "Computer Science Department",
+  "funder": "Swiss National Science Foundation",
+  "grant": "SNSF grant",
+  "projectFunding": "Project funding",
+  "programme": "Research programme",
+  "overview": {
+    "about": "About the project",
+    "objectives": "Research objectives",
+    "work": "Explore work packages",
+    "selected": "Selected publications",
+    "team": "Research team",
+    "motivation": "The widespread adoption of cloud and edge computing has fundamentally changed how organisations store and process sensitive data. Computations that were traditionally performed within trusted environments are increasingly outsourced to third-party infrastructures, raising significant security and privacy concerns. While cryptographic techniques such as homomorphic encryption enable computations on encrypted data, their substantial computational overhead often limits their practical adoption.",
+    "approach": "The Practical Privacy-Preserving Processing (P4) project aims to develop efficient techniques for processing sensitive data on untrusted infrastructures. By combining emerging hardware technologies with cryptographic techniques, P4 explores the trade-offs between security and performance across the entire edge-to-cloud continuum, from edge devices to cloud data centres."
+  },
+  "heroCopy": "P4 studies how to process sensitive data across devices and cloud systems. It combines trusted hardware and cryptography, with equal attention to privacy guarantees and the cost of computation.",
+  "explore": "Explore the project",
+  "seeResults": "View publications",
+  "figure": "Fig.",
+  "figTitle": "Anatomy of a trusted processor",
+  "figType": "Exploded view",
+  "host": "Host institution",
+  "period": "Project period",
+  "funding": "Approved funding",
+  "pillarsKicker": "Research programme",
+  "diagram": {
+    "title": "Research Synergies",
+    "names": [
+      "Confidential computing",
+      "Memory-centric computing",
+      "Hybrid computing"
+    ],
+    "edges": [
+      "The security guarantees of a trusted execution environment determine which data can be processed near memory and which must remain encrypted outside the trusted boundary.",
+      "For cryptographic operations limited by memory bandwidth, processing data in parallel near memory can reduce execution time. Polynomial arithmetic in homomorphic encryption is one example.",
+      "Hybrid protocols can use cryptography to protect data across participants and trusted execution to isolate operations that require access to plaintext."
+    ]
+  },
+  "packages": [
+    {
+      "short": "Confidential computing",
+      "name": "Confidential Computing",
+      "goal": "We investigate how trusted execution environments can protect sensitive data during computation, even when the operating system is untrusted.",
+      "desc": "Establish trust between edge devices and cloud servers built on different hardware.",
+      "detail": "Processing sensitive data on untrusted infrastructure exposes it to potential threats from privileged system software, including operating systems and hypervisors. Confidential computing addresses this challenge through trusted execution environments (TEEs), which provide hardware-enforced isolation of code and data during execution. WP1 investigates how these environments can be leveraged to protect sensitive data across heterogeneous computing platforms, from edge devices to cloud servers.",
+      "topics": "Secure boot · Remote attestation · Protected channels",
+      "question": "How can we verify which code is running on a remote device?"
+    },
+    {
+      "short": "Memory-centric computing",
+      "name": "Memory-Centric Privacy-Preserving Computing",
+      "goal": "We study how computing in or near memory can reduce the impact of limited memory bandwidth on data-intensive privacy-preserving protocols.",
+      "desc": "Use in-memory computation to alleviate memory bandwidth constraints.",
+      "detail": "Many privacy-preserving techniques, such as secure multiparty computation (MPC) and homomorphic encryption (HE), are data-intensive, requiring frequent access to large volumes of data. On conventional architectures, the limited bandwidth between the CPU and main memory introduces a performance bottleneck known as the memory wall. WP2 investigates memory-centric computing as a means of alleviating this bottleneck and accelerating privacy-preserving computations.",
+      "topics": "IM-PIR · PIM-CACHE · OpenFHE · HElib",
+      "question": "When is it faster to process data where it already resides?"
+    },
+    {
+      "short": "Hybrid computing",
+      "name": "Hybrid Privacy-Preserving Computation",
+      "goal": "We investigate how to combine cryptography and trusted execution to meet security requirements while limiting computational overhead.",
+      "desc": "Compose protected operations into a workflow that meets the application's privacy needs.",
+      "detail": "Privacy-preserving techniques differ in their security guarantees, computational overheads and hardware requirements. While cryptographic techniques such as fully homomorphic encryption (FHE) enable computation over encrypted data, trusted execution environments (TEEs) offer hardware-assisted protection of data during execution. WP3 investigates how these complementary approaches can be combined to enable efficient privacy-preserving computations under different security and performance requirements.",
+      "topics": "Secure aggregation · Hybrid computation · Workflow design",
+      "question": "How can we choose the right protection for each step of a computation?"
+    }
+  ],
+  "detailLink": "Explore work package",
+  "latest": "Selected publication",
+  "allResults": "All publications",
+  "reading": "Read the paper",
+  "projectTitle": "The P4 Project",
+  "projectQuestion": "How can organisations process sensitive data on infrastructure they do not control?",
+  "relatedPapers": "Related publications",
+  "projectLead": "P4 investigates how trusted execution environments and cryptographic techniques can be combined to protect sensitive data during computation on untrusted infrastructure. The objective is to develop practical privacy-preserving solutions that balance security and computational efficiency.",
+  "problem": "The research question",
+  "problemTitle": "Research objectives",
+  "problemText": "The objective is an integrated system for privacy-preserving processing across edge and cloud resources. Its design must account for which components are trusted, where operations execute and how data moves between them.",
+  "problemText2": "Evaluation considers the complete workflow: protection of inputs and outputs, assumptions about each component, execution overhead and communication costs.",
+  "question": "Research question",
+  "focus": "Topics",
+  "roadmap": "Planned milestones",
+  "roadmapIntro": "The original research plan sets out four milestones over 48 months.",
+  "month": "Month",
+  "milestones": [
+    [
+      "Architecture",
+      "Define the common design and prototype the core components."
+    ],
+    [
+      "First integrated prototype",
+      "Connect the first processing components through secure communication channels."
+    ],
+    [
+      "End-to-end integration",
+      "Combine the components and choose a task to test the complete system."
+    ],
+    [
+      "Deployment and evaluation",
+      "Run the prototype on real data and measure its performance."
+    ]
+  ],
+  "resultsTitle": "Publications",
+  "resultsLead": "P4 publications, research summaries and available code.",
+  "openText": "Open paper",
+  "publisher": "Publisher",
+  "publicationsLabel": "Publications",
+  "allYears": "All years",
+  "filter": "Filter by year",
+  "summaryLabel": "Summary",
+  "paperLabel": "Paper",
+  "codeLabel": "Code",
+  "paperSummaries": {
+    "aggregation": [
+      {
+        "label": "Motivation",
+        "text": "Secure aggregation allows multiple parties to compute a collective result without revealing their individual inputs. However, purely cryptographic approaches can introduce significant computational overhead, particularly for large datasets. Trusted Execution Environments (TEEs) offer a more efficient alternative, but their adoption can be limited by hardware availability and trust concerns. These limitations motivate hybrid approaches that accommodate different security requirements and computing environments."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We propose and evaluate several secure aggregation architectures that combine cryptographic techniques with TEEs. Our approach accommodates scenarios in which different participants have different hardware capabilities and trust requirements. We investigate how these technologies can be combined to protect both individual inputs and confidential queries, while analysing the trade-offs between security and performance."
+      }
+    ],
+    "dsl": [
+      {
+        "label": "Motivation",
+        "text": "Fully Homomorphic Encryption (FHE) and Trusted Execution Environments (TEEs) offer different ways to protect sensitive data during computation. However, each technology has its own programming requirements and limitations. Switching between them often requires developers to adapt or rewrite their algorithms, making it difficult to develop applications that can operate across different secure computing environments."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We propose a Domain-Specific Language (DSL) that allows developers to write a computation once and execute it using either FHE or TEEs, depending on the available technology. The language provides a common programming interface that abstracts the differences between these technologies, enabling developers to focus on the computation itself without maintaining separate implementations."
+      }
+    ],
+    "blindex": [
+      {
+        "label": "Motivation",
+        "text": "Encryption keeps sensitive values hidden from the database server, but it also makes simple searches difficult. Even finding all records with a particular value can require a trusted intermediary to retrieve and decrypt every row. As the database grows, this becomes increasingly expensive."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We introduce BlindexTEE, a database proxy that runs inside a Trusted Execution Environment (TEE). For each searchable value, the proxy creates a short code called a blind index. The database uses these codes to find possible matches without seeing the original values. Different values can share a code, so the proxy decrypts the candidate rows inside the TEE and returns only exact matches."
+      }
+    ],
+    "pim": [
+      {
+        "label": "Motivation",
+        "text": "Homomorphic Encryption (HE) enables computations on encrypted data without requiring decryption. However, its high computational and memory overhead limits its practical adoption. While existing research has extensively explored hardware accelerators to reduce computational overhead, comparatively little attention has been given to the cost of moving data between memory and the processor."
+      },
+      {
+        "label": "Proposed approach",
+        "text": "We investigate the potential of Processing-in-Memory (PIM) to accelerate homomorphic encryption by bringing computation closer to the data. Using UPMEM hardware, we evaluate fundamental polynomial operations underlying HE and integrate PIM into two widely used homomorphic encryption libraries, OpenFHE and HElib. Our evaluation identifies data transfers between the host and processing units as a major bottleneck limiting overall performance."
+      }
+    ],
+    "forum": [
+      {
+        "label": "Motivation",
+        "text": "Privacy-preserving techniques such as Homomorphic Encryption (HE) and Secure Multi-Party Computation (SMPC) enable computations on sensitive data without compromising its confidentiality. However, their underlying cryptographic operations introduce significant computational and data movement overhead. Existing hardware acceleration approaches primarily address computational costs, leaving data movement between processors and memory as a major performance bottleneck."
+      },
+      {
+        "label": "Proposed solution",
+        "text": "We propose a framework that leverages Processing-in-Memory (PIM) to accelerate privacy-preserving computations. The framework integrates existing secure computation protocols with memory-centric hardware, enabling cryptographic operations to execute in parallel closer to where data is stored. It also incorporates data compression to reduce communication overhead between the host and in-memory processing units."
+      }
+    ]
+  },
+  "teamTitle": "The P4 team",
+  "teamLead": "Researchers at the University of Neuchâtel’s Computer Science Department (IIUN), led by Prof.\u00a0Pascal\u00a0Felber.",
+  "teamDepartment": "Computer Science Department (IIUN)",
+  "leadership": "Project leadership",
+  "doctoral": "Doctoral researchers",
+  "pi": "Principal Investigator",
+  "advisor": "Scientific Advisor",
+  "student": "Doctoral Researcher",
+  "since": "since",
+  "uniProfile": "University profile",
+  "website": "Website",
+  "grantProfile": "SNSF profile",
+  "faculty": "Faculty of Science",
+  "contactTitle": "Contact",
+  "contactLead": "For questions about P4, its research or a potential collaboration, contact the project’s scientific team in Neuchâtel.",
+  "newTab": "(opens in a new tab)",
+  "writeEmail": "Write an email",
+  "mapLink": "View on map",
+  "country": "Switzerland",
+  "email": "Email",
+  "address": "Department address",
+  "visit": "Department website",
+  "record": "Official grant record",
+  "aboutGrant": "Grant details",
+  "grantDates": "1 February 2024 – 31 January 2028",
+  "foot": "Research on practical ways to protect sensitive data during computation.",
+  "homeAria": "P4 home",
+  "place": "Neuchâtel, Switzerland",
+  "explorer": "Processing locations",
+  "explorerTitle": "Computation across hardware",
+  "explorerLead": "We compare how CPU and in-memory implementations perform when memory bandwidth limits execution speed.",
+  "locations": [
+    [
+      "Processor",
+      "Inside a trusted environment",
+      "An edge device can check a sensitive reading inside a hardware-isolated region. A remote verifier needs evidence of the code running there."
+    ],
+    [
+      "Memory",
+      "Next to the data",
+      "Each processing unit works on its local partition in parallel with the others."
+    ]
+  ],
+  "openGrant": "View grant",
+  "typeLabel": "Work package",
+  "timeline": {
+    "title": "Project Timeline",
+    "years": {
+      "2024": "System architecture and initial prototypes",
+      "2025": "First integrated prototype",
+      "2026": "End-to-end integration and use case selection",
+      "2027": "Deployment and evaluation on real-world data",
+      "2028": "End of SNSF funding on 31 January"
+    }
+  },
+  "workPlan": "Research plan",
+  "details": "Details",
+  "institutionsKicker": "Host and funding",
+  "institutionsTitle": "Research at the University of Neuchâtel",
+  "institutionsLead": "P4 is hosted in Neuchâtel, Switzerland, with support from the Swiss National Science Foundation.",
+  "hostDescription": "The Computer Science Department in the Faculty of Science hosts P4. The research combines distributed systems, trusted execution and data processing across edge devices and cloud servers.",
+  "fundingDescription": "P4 is funded by the Swiss National Science Foundation through approved grant 215216. The grant supports research into practical privacy-preserving processing in distributed systems.",
+  "leadershipTitle": "Project leadership and doctoral research",
+  "leadershipLead": "Pascal Felber leads P4 as Principal Investigator, with Valerio Schiavoni as Scientific Advisor. Romain de Laage, Mpoki Mwaisela and Louis Vialar conduct the doctoral research across the three work packages. Peterson Yuhala contributed as a postdoctoral researcher until December 2025.",
+  "viewTeam": "Meet the team",
+  "approachTitle": "From trusted execution to distributed workflows",
+  "approachLead": "P4 combines systems research with algorithm design. The three work packages study the runtime, processing operators and algorithms together, so that privacy assumptions can be examined across a complete workflow.",
+  "runtimeMethods": "Fortress protects peripheral data by isolating driver components that access it. BlindexTEE uses blind indexes to identify candidate records in an encrypted database and verifies exact matches inside a TEE. Remote attestation enables a verifier to check the identity of software running in a TEE. WP1 studies how to extend this verification across heterogeneous edge devices and cloud servers.",
+  "operatorMethods": "IM-PIR applies this approach to private information retrieval by distributing database scans across processing units in memory. PIM-CACHE avoids copying data already present on these units and compresses the remaining data. In our OpenFHE and HElib experiments on UPMEM hardware, the time spent copying inputs and results between the host and the units could outweigh the time saved by parallel computation.",
+  "algorithmMethods": "HyPPoComp provides a domain-specific language and runtime that allow the same computation to execute inside a trusted execution environment or over encrypted data using fully homomorphic encryption. The secure aggregation study compares architectures that combine cryptography and trusted execution to protect both individual inputs and confidential queries when participants have different hardware capabilities and trust requirements.",
+  "evaluationTitle": "Evaluating security and execution costs",
+  "evaluationText": "The team planned to test a complete workflow on real data, measure end-to-end execution time, and assess how protection and performance change as the system grows.",
+  "expectedOutputsTitle": "Planned research outputs",
+  "expectedOutputsText": "The goal was to bring trusted execution, data processing and cryptographic algorithms together in one prototype and release the software as open source.",
+  "formerResearcher": "Former Postdoctoral Researcher",
+  "formerPostdoc": "Postdoctoral Researcher · until December 2025",
+  "formerMembers": "Former members",
+  "artifactsTitle": "Research artifacts",
+  "artifactLead": "Software and companion resources for P4 research.",
+  "artifactCode": "Code (GitLab, sign-in required)",
+  "fortressArtifact": "Fortress protects IoT peripheral data with Arm TrustZone and OP-TEE. The paper and companion repository are linked here.",
+  "closeFigure": "Close figure",
+  "figureFullSize": "Open figure at full size",
+  "originalDiagram": "Original architecture diagram",
+  "figureSources": "Figure sources and licenses",
+  "languageName": "English",
+  "department": "Computer Science Department (IIUN)",
+  "publicationLabel": "Publication"
+}

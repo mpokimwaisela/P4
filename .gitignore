@@ -1,0 +1,21 @@
+# Generated site: rebuilt from src/ by `node scripts/build.mjs` (locally or by CI)
+dist/
+
+# Reference material kept in the folder but not part of the website
+/main.pdf
+/048.pdf
+/SNF_logo_*.zip
+/academic-examples/
+# Duplicate of src/assets/Logo-couleur_700.svg (the build uses the copy in src/assets)
+/Logo-couleur_700.svg
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs and local tooling
+*.log
+node_modules/
